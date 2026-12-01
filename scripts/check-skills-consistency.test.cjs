@@ -48,10 +48,10 @@ test("检出技能目录内残留 HTML 资产、死链、外逸链接与缺失�
 
     const utSkillPath = path.join(tempRoot, "xu-dev-ut-loop", "SKILL.md");
     const utRefPath = path.join(tempRoot, "xu-dev-ut-loop", "references", "dispatch-and-ledger.md");
+    const utExecRefPath = path.join(tempRoot, "xu-dev-ut-loop", "references", "execution-and-handoff.md");
     fs.writeFileSync(utSkillPath, fs.readFileSync(utSkillPath, "utf8").replace(/verified-zero-write/g, "removed"));
     fs.writeFileSync(utRefPath, fs.readFileSync(utRefPath, "utf8").replace(/verified-zero-write/g, "removed"));
-    const utCaseRefPath = path.join(tempRoot, "xu-dev-ut-loop", "references", "case-design-and-review.md");
-    fs.writeFileSync(utCaseRefPath, fs.readFileSync(utCaseRefPath, "utf8").replace(/verified-zero-write/g, "removed"));
+    fs.writeFileSync(utExecRefPath, fs.readFileSync(utExecRefPath, "utf8").replace(/verified-zero-write/g, "removed"));
 
     const report = checkSkillsConsistency(tempRoot);
     assert.equal(report.ok, false);
@@ -75,11 +75,17 @@ test("检出超长正文、缺失离散终态、旧运行器和 Harness 绑定",
     fs.writeFileSync(path.join(tempRoot, ".opencode", "agents", "legacy.md"), "legacy\n");
     fs.writeFileSync(path.join(tempRoot, "xu-dev-review-loop", "workflow.js"), "return null;\n");
 
-    for (const skillName of ["xu-fr-flow", "xu-design-review-loop", "xu-dev-review-loop", "xu-dev-ut-loop"]) {
+    for (const skillName of ORCHESTRATION_SKILLS) {
       const skillPath = path.join(tempRoot, skillName, "SKILL.md");
       const content = fs.readFileSync(skillPath, "utf8");
       fs.writeFileSync(skillPath, content.replace(/ADVANCE/g, "GO"));
     }
+
+    const releaseSkillPath = path.join(tempRoot, "xu-release-landing", "SKILL.md");
+    fs.writeFileSync(
+      releaseSkillPath,
+      fs.readFileSync(releaseSkillPath, "utf8").replace(/disable-model-invocation:\s*true\r?\n/, "")
+    );
 
     const report = checkSkillsConsistency(tempRoot);
     assert.equal(report.ok, false);
@@ -87,6 +93,7 @@ test("检出超长正文、缺失离散终态、旧运行器和 Harness 绑定",
     assert.ok(report.failures.some((item) => item.code === "HARNESS_PROFILE_DIR_FORBIDDEN"));
     assert.ok(report.failures.some((item) => item.code === "HARNESS_RUNNER_ASSET_FORBIDDEN"));
     assert.ok(report.failures.some((item) => item.code === "MISSING_SHARED_CLAUSE"));
+    assert.ok(report.failures.some((item) => item.code === "EXPLICIT_INVOCATION_REQUIRED" && item.path === "xu-release-landing/SKILL.md"));
   } finally {
     fs.rmSync(tempRoot, { recursive: true, force: true });
   }

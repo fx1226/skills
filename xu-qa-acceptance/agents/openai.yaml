@@ -1,0 +1,6 @@
+interface:
+  display_name: "Xu QA Acceptance"
+  short_description: "跟踪 QA 系统测试、风险专项并汇总门禁 D 验收证据"
+  default_prompt: "使用 $xu-qa-acceptance 承接 qa-handoff 或候选构建，核对版本与风险专项，跟踪真实 QA 实测和缺陷回流；不代 QA 执行或代签，门禁 D 等待有权负责人明确确认。"
+policy:
+  allow_implicit_invocation: false

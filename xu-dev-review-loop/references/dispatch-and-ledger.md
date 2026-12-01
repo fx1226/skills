@@ -64,7 +64,7 @@
     "devDiffSelfReview": { "passed": true, "snapshot": "git:abc1234+diff:7bc91d2", "evidence": "reviewed full diff" },
     "codeReview": { "passed": true, "snapshot": "git:abc1234+diff:7bc91d2", "openBlockers": 0, "evidence": "approved R1" }
   },
-  "loops": { "code": { "validRounds": 1, "maxRounds": 3, "stagnationCount": 0, "openBlockers": [] } }
+  "loops": { "code": { "validRounds": 1, "maxRounds": 6, "stagnationCount": 0, "openBlockers": [] } }
 }
 ```
 
@@ -72,4 +72,4 @@
 
 调用方可以传入已绑定的开发者与 Reviewer，也可以在开发者自验通过后分派独立 Reviewer。角色名称的转换只涉及调用方的记录，两位经办者的上下文、权限、证据与轮次随交接保留。
 
-例如，`xu-fr-flow` 以阶段 3 的开发者进入阶段 4，由外层主 Agent 分派或续接 Reviewer。写回其完整台账时，`developer` 对应 `fr-developer`，`code-reviewer` 对应 `fr-code-reviewer`。已有的独立旧台账也可按原有 `fr-*` 键读取。
+例如，`xu-fr-flow` 在阶段 3 由已绑定的开发者实现并送审，由外层主 Agent 分派或续接 Reviewer。写回其完整台账时，`developer` 对应 `fr-developer`，`code-reviewer` 对应 `fr-code-reviewer`。已有的独立旧台账也可按原有 `fr-*` 键读取。

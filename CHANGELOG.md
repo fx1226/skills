@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Split the monolithic FR delivery flow into 1 lean end-to-end router (`xu-fr-flow`, `A`–`F` with staged stop at `qa-handoff`) plus 7 standalone stage skills (`xu-req-clarify-loop`, `xu-design-review-loop`, `xu-dev-review-loop`, `xu-test-case-loop`, `xu-dev-ut-loop`, `xu-qa-acceptance`, `xu-release-landing`) backed by `xu-code-review`.
+- Add `xu-req-clarify-loop` (`standard` / `lite` five-redline check / `audit-only`), `xu-test-case-loop` (shift-left `pre-draft` / formal Gate C loop / `review-only` with Hillstone and Richsun formats), and explicit-only `xu-qa-acceptance` (Gate D) and `xu-release-landing` (Gates E and F).
+- Slim down `xu-dev-ut-loop` to focus on Gate C confirmed-case full-round execution, batch defect rework, retest and QA handoff, and align `xu-design-review-loop` and `xu-dev-review-loop` with the split handoff boundaries and multi-source defect returns (`ut` / `qa` / `release`).
+- Extend `flow-ledger` (`schemaVersion: 1`, backward-compatible) and `scripts/validate-ledger.cjs` with Gates `D`, `E`, and `F`, external-human sign-off enforcement, special-check/residual-risk rules, pre-merge diff/authorization checks, and rollback/business-acceptance invariants; extend `scripts/check-skills-consistency.cjs` across all 8 orchestration/stage skills including explicit-invocation policy checks.
 - Refactor the four orchestration skills into compact entry/role/flow/exception/state skeletons, enforce 220-character prose limits, and preserve the existing role-isolation, two-tier read-only, full-round UT, and circuit-breaker semantics.
 - Switch routine ledger reporting to 6–8 line status cards; emit sparse `flow-ledger` JSON only for handoff, validation, or explicit request, with schema v1 compatibility and executable minimal examples.
 - Add `requireConfirmed: false` / `--pending` to validate unconfirmed gate-waiting snapshots without weakening the default confirmed-gate requirement.

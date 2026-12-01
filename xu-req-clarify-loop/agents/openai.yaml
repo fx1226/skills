@@ -1,0 +1,4 @@
+interface:
+  display_name: "Xu Req Clarify Loop"
+  short_description: "编排独立只读需求分析，完成基线、可行性、红线核查与人工门禁"
+  default_prompt: "使用 $xu-req-clarify-loop 按 standard、lite 或 audit-only 处理需求；固定来源与版本，派独立只读 fr-requirements 取证，分离事实、推断与待确认项；在门禁 A 或 AB 等待用户明确确认，未获授权不设计、不实现、不落盘。"

@@ -14,20 +14,39 @@
 `runHandle`（跟踪运行）与 `resumeHandle`（续接会话）。
 原上下文续接可更新句柄并保持 `contextId`；新同角色上下文才登记新身份和 `handoffs[]`。
 只有任务 ID 时须取得可追溯到独立上下文创建的工具证据。
-外部人工角色记 `actorType: "external-human"` 与可核对身份，不虚构 Agent 会话。
+
+## 外部人工角色
+
+- `fr-qa-owner` 是承担端到端系统测试、回归和专项测试的真实 QA 负责人；
+  `fr-release-owner` 是承担合入授权、发布决策、回退决策或业务验收的维护者、发布负责人或产品负责人。
+- 两者均记 `actorType: "external-human"`，记录可核对姓名或工号、组织角色和 `contextScope`。
+- 外部人工不是 Agent，不虚构 `runHandle` 或 `resumeHandle`，也不把主 Agent 或审计角色登记为负责人。
+- 门禁 D／E／F 的确认只能来自有权负责人；主 Agent 只核对记录、转交证据和汇报缺口。
 
 ## Reviewer 两级只读隔离协议
 
-所有只读角色（`fr-requirements`、`fr-design-reviewer`、`fr-code-reviewer`、`fr-test-case-reviewer`）执行以下两级只读隔离：
+所有只读角色（`fr-requirements`、`fr-design-reviewer`、`fr-code-reviewer`、`fr-test-case-reviewer`、
+`fr-qa-auditor`、`fr-release-auditor`）执行以下两级只读隔离：
 
 1. **一级（`enforced`，默认必需）**：使用宿主禁写工具、只读沙箱或隔离只读副本限制写入。
    仅分开目录或在提示词中写“不要写入”不构成强只读。
 2. **二级（`verified-zero-write`，仅显式批准后降级）**：无法强制禁写时按以下步骤处理：
-   - 先停止正式评审并报告能力缺口，不得用口头只读约束直接放行。
+   - 先停止正式评审或审计并报告能力缺口，不得用口头只读约束直接放行。
    - 用户获知缺口并明确批准后，主 Agent 才可继续派工。
    - 派工前后分别采集可核验的工作区／VCS 指纹，确认 `beforeFingerprint === afterFingerprint`。
    - 在台账和结论中标注 `verified-zero-write`、`approvalRef` 与前后指纹。
-   - 检出非预期写入或指纹漂移时，立即作废评审结论并进入 `BLOCKED`。
+   - 检出非预期写入或指纹漂移时，立即作废结论并进入 `BLOCKED`。
+
+QA 审计独立于主 Agent、研发、UT 执行者和 QA 负责人；发布审计独立于主 Agent、实现者、合入执行者和发布责任人。
+
+## 下游显式触发与分段交接
+
+- `xu-qa-acceptance` 与 `xu-release-landing` 均为 `disable-model-invocation: true`；主 Agent 不得静默调用、模拟调用或宣称已取得其结果。
+- 阶段 5 到达 `qa-handoff` 后默认 `WAIT_USER`。收到外部真实 QA 实测回填后，引导用户显式调用 `xu-qa-acceptance` 续接阶段 6，传入同一 `flow-ledger`。
+- 门禁 D 确认后，引导用户显式调用 `xu-release-landing` 续接阶段 7，传入同一 `flow-ledger`；合入、推送、发布与放量仍须分别授权。
+- 分段交接至少传 `meta`、`versions`、`roles`、`gates`、`loops.defectReturn.history` 与当前 QA／发布证据；下游结果合并回主台账，不另起平行结论。
+- 交接不得丢弃既有角色身份、历史轮次、失效标记和未结项；接收方须先核对版本链，再继续本阶段工作。
+- `qa-handoff` 只是研发交接卡点，不代表 QA 通过；门禁 D 通过也不代表合入或发布成功。
 
 ## 分派和验收
 
@@ -41,7 +60,7 @@
   无法续接时，向同角色新独立上下文交接原因、版本、反馈、增量、证据、轮次与未结项。
   接手 Reviewer 至少复核未结项和增量，不能凭交接直接通过。
 - **能力或证据缺口**：缺独立上下文、只读权限（且未获降级批准）或交接证据时报告阻塞。
-  可交付已有产物与可核验外部人工证据，人工确认只能由用户给出。
+  可交付已有产物与可核验外部人工证据，人工确认只能由用户或有权负责人给出。
 
 ## 状态卡与按需台账
 

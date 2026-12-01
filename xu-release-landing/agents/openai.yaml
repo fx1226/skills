@@ -1,0 +1,6 @@
+interface:
+  display_name: "Xu Release Landing"
+  short_description: "候选冻结、合入主线、灰度发布与业务验收关闭"
+  default_prompt: "使用 $xu-release-landing 承接已验收候选：核验待合入差异并取得维护者显式合入授权，确认门禁 E 后再做发布前置、灰度观察与门禁 F；业务验收通过前不关闭 FR。"
+policy:
+  allow_implicit_invocation: false

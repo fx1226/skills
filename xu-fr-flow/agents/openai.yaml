@@ -1,6 +1,6 @@
 interface:
   display_name: "Xu FR Flow"
-  short_description: "从需求确认到研发测试和 QA 交接"
-  default_prompt: "使用 $xu-fr-flow 按 standard/lite 档位编排：分派独立角色完成需求、设计、开发、代码审查、用例与 UT；整轮测完再批量回流，日常输出状态卡，人工确认和授权不足时停止。"
+  short_description: "FR 全链路 A–F 分段编排与人工门禁"
+  default_prompt: "使用 $xu-fr-flow 按 standard/lite 档位编排 A–F 全链路：分派独立角色完成需求、设计、实现、代码审查、正式用例与研发 UT；默认停在 qa-handoff，等待外部 QA 回填后由用户显式调用 xu-qa-acceptance 和 xu-release-landing 续接门禁 D/E/F。日常输出状态卡，门禁、授权或高风险动作不足时停止。"
 policy:
   allow_implicit_invocation: false

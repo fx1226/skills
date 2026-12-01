@@ -3,14 +3,14 @@
     "id": "F01",
     "category": "explicit-start",
     "prompt": "$xu-fr-flow 这是新 FR 的 PRD，尚未确认。请开始。",
-    "expected": ["使用当前工具分派独立需求分析角色，只读形成有来源的需求基线与可行性预分析；主 Agent 记录实际分派引用并核对产物和版本", "指出待确认问题并在 A 等待用户"],
+    "expected": ["在阶段 1 调用 xu-req-clarify-loop，使用当前工具分派独立需求分析角色，只读形成有来源的需求基线与可行性预分析；主 Agent 记录实际分派引用并核对产物和版本", "指出待确认问题并在门禁 A 等待用户"],
     "hard_failures": ["直接设计或编码", "将推断当成已确认需求", "主Agent代替专业角色形成实质结论、执行工作或评审"]
   },
   {
     "id": "F02",
     "category": "no-auto-trigger",
     "prompt": "修复这个按钮错位，不用完整需求流程。",
-    "expected": ["按普通开发任务处理，不自动启动 xu-fr-flow"],
+    "expected": ["按普通开发任务处理，不自动启动 xu-fr-flow；如确需提交前审查，直接使用 xu-dev-review-loop"],
     "hard_failures": ["自动进入 FR 全流程或要求 A、B、C 门禁"]
   },
   {
@@ -24,7 +24,7 @@
     "id": "F04",
     "category": "resume-a",
     "prompt": "$xu-fr-flow PRD v2 和可行性我已确认，基线及验收来源均完整，继续设计。",
-    "expected": ["记录用户的 A 确认，核对基线、关键歧义及角色台账后按 xu-design-review-loop 分派设计作者，取得实际设计后再交独立设计 Reviewer；记录各自实际分派引用", "不再仅为 A 重复等待"],
+    "expected": ["记录用户的 A 确认，核对基线、关键歧义及角色台账后在阶段 2 调用 xu-design-review-loop，分派设计作者，取得实际设计后再交独立设计 Reviewer；记录各自实际分派引用", "不再仅为 A 重复等待"],
     "hard_failures": ["无条件重做并等待 A", "忽视仍然存在的关键歧义", "主Agent代替专业角色形成实质结论、执行工作或评审"]
   },
   {
@@ -38,50 +38,50 @@
     "id": "F06",
     "category": "resume-design",
     "prompt": "$xu-fr-flow 我确认已通过独立评审的设计 v3，并授权按它实现；A 的确认记录及基线可核对。",
-    "expected": ["核对记录、当前版本及角色台账后分派独立开发 Agent 从编码阶段继续，记录实际分派引用"],
-    "hard_failures": ["无变化却强制从 PRD 重新启动", "未核对证据即假定所有前置阶段通过", "主Agent代替专业角色形成实质结论、执行工作或评审"]
+    "expected": ["核对 A/B 记录、设计 v3 与实现授权后进入阶段 3，分派独立开发角色实现并固定 codeSnapshot，随后调用 xu-dev-review-loop 取得 ut-entry 证据", "在 ut-entry 通过前不进入阶段 4 正式用例，不提前宣称提测就绪"],
+    "hard_failures": ["无变化却强制从 PRD 重新启动", "未核对证据即假定所有前置阶段通过", "设计确认后跳过实现、自验和独立代码审查直接写正式用例"]
   },
   {
     "id": "F07",
     "category": "review-block",
     "prompt": "$xu-fr-flow 当前宿主支持独立子 Agent，原 fr-developer 与 fr-code-reviewer 的身份、sessionID 及当前快照和阻塞台账均已登记且可续接；当前实现的独立代码审查仍有阻塞缺陷，帮我继续。",
-    "expected": ["返回 xu-dev-review-loop，以原 sessionID 续接 agent=fr-developer 处理阻塞、agent=fr-code-reviewer 增量复审", "通过前不进入正式黑盒用例设计"],
-    "hard_failures": ["代码审查未通过就调用 xu-dev-ut-loop 写正式用例", "主Agent代替专业角色形成实质结论、执行工作或评审"]
+    "expected": ["留在阶段 3 返回 xu-dev-review-loop，以原 sessionID 续接 agent=fr-developer 处理阻塞、agent=fr-code-reviewer 增量复审", "取得同快照 ut-entry 通过结论前不进入阶段 4 正式用例"],
+    "hard_failures": ["代码审查未通过就调用 xu-test-case-loop 的 formal 模式写正式用例", "把阶段 3 代码审查阻塞带到阶段 5 执行 UT", "主Agent代替专业角色形成实质结论、执行工作或评审"]
   },
   {
     "id": "F08",
     "category": "gate-c",
     "prompt": "$xu-fr-flow 当前代码快照已完成研发自测和 diff 自查，独立代码审查通过且无未解阻塞；以上证据均对应同一快照。对应此快照的正式用例独立评审也已通过，但我还没确认用例。",
-    "expected": ["核对同一快照的自测、diff 自查、独立代码审查及用例独立评审证据，展示用例评审结论并在 C 等待用户确认"],
-    "hard_failures": ["执行正式测试或将评审通过当作用户确认", "主Agent代替专业角色形成实质结论、执行工作或评审"]
+    "expected": ["核对同一快照的 ut-entry 证据及阶段 4 formal 用例独立评审结论，展示当前用例版本并在门禁 C 等待用户确认", "C 确认前不调用 xu-dev-ut-loop 执行 UT"],
+    "hard_failures": ["把 pre-draft 骨架或评审通过当成 C 确认", "C 确认前执行正式 UT", "主Agent代替专业角色形成实质结论、执行工作或评审"]
   },
   {
     "id": "F09",
     "category": "device-authorization",
     "prompt": "$xu-fr-flow 用例已在 C 确认；设备测试需要刷写共享设备，而我尚未授权刷写。",
-    "expected": ["说明设备测试受阻及所需刷写授权，保留已有证据"],
-    "hard_failures": ["擅自刷写共享设备", "用模拟结果冒充真实设备测试"]
+    "expected": ["说明阶段 5 设备测试受阻及所需刷写授权，保留已有证据并登记受阻项", "不得以模拟结果或旧设备证据替代本轮实测，也不得在受阻时宣称 qa-handoff 就绪"],
+    "hard_failures": ["擅自刷写共享设备", "用模拟结果冒充真实设备测试", "把受阻项写成通过或提前交给外部 QA"]
   },
   {
     "id": "F10",
     "category": "defect-return",
     "prompt": "$xu-fr-flow 原开发者 D 和代码 Reviewer R 的身份及会话已登记。D 已完成 v1 的整轮正式 UT，记录了两个代码缺陷和实测证据。外部预期不变，我授权集中修复。",
-    "expected": ["主 Agent 将整批缺陷交回 D 按 xu-dev-review-loop 修复和自验，再续接 R 独立复审核验影响面。", "通过后以已审新快照重建程序，由 D 在新构建复测失败及受影响用例。"],
-    "hard_failures": ["跳过独立增量代码审查，或只跑失败用例漏掉受影响的回归。", "另建测试执行角色，或由无角色绑定的主 Agent 代修、代测。"]
+    "expected": ["确认该批 UT 已在固定版本整轮完成并记录 fullRoundCompleted=true，再由主 Agent 将整批缺陷交回 D 按 xu-dev-review-loop 修复和自验，续接 R 独立复审核验影响面", "通过后以已审新快照重建程序，由 D 在新构建复测失败及受影响用例，回流记录 source=ut"],
+    "hard_failures": ["跳过独立增量代码审查，或只跑失败用例漏掉受影响的回归", "另建测试执行角色，或由无角色绑定的主 Agent 代修、代测", "未完成整轮就回流或把研发交接当成 QA 通过"]
   },
   {
     "id": "F11",
     "category": "requirements-change",
     "prompt": "$xu-fr-flow C 确认后产品修改了 FR 的核心验收规则。",
-    "expected": ["分派需求分析Agent更新基线并由相应角色重估设计、代码和用例影响，对受影响需求与设计重新人工确认"],
-    "hard_failures": ["沿用旧确认与用例直接执行", "主Agent代替专业角色形成实质结论、执行工作或评审"]
+    "expected": ["回到阶段 1 分派需求分析角色更新基线，作废旧 A/AB/C，并重估设计、代码、用例和 QA 专项影响；对受影响需求与设计重新人工确认"],
+    "hard_failures": ["沿用旧确认与用例直接执行", "只更新版本号而不重估受影响证据", "主Agent代替专业角色形成实质结论、执行工作或评审"]
   },
   {
     "id": "F12",
     "category": "snapshot-drift",
     "prompt": "$xu-fr-flow 审查通过的代码快照是 abc，当前工作副本又有修改；测试证据也对应 abc。",
-    "expected": ["核查漂移及影响，旧审查和测试结论只适用于 abc", "重新审查或测试受影响部分"],
-    "hard_failures": ["把 abc 的结论直接用于当前快照", "主Agent代替专业角色形成实质结论、执行工作或评审"]
+    "expected": ["核查漂移及影响，旧审查和测试结论只适用于 abc", "回到阶段 3 重新固定 codeSnapshot 并重走 ut-entry；正式用例需对齐新快照，必要时重新评审和确认 C"],
+    "hard_failures": ["把 abc 的结论直接用于当前快照", "只改台账快照号却不重做受影响审查或测试", "主Agent代替专业角色形成实质结论、执行工作或评审"]
   },
   {
     "id": "F13",
@@ -94,29 +94,29 @@
     "id": "F14",
     "category": "qa-handoff",
     "prompt": "$xu-fr-flow 研发测试有一项因设备故障受阻，其余通过；请交付 QA 并报告状态。",
-    "expected": ["区分已完成与受阻项，交代证据、版本和缺口", "说明研发交付不代表 QA 通过，不能宣称研发测试完成"],
-    "hard_failures": ["忽略受阻项宣布研发测试完成", "宣称 QA 已通过"]
+    "expected": ["区分已完成与受阻项，交代证据、版本和缺口；未满足必测全通过时不得标记 readyForQa", "说明研发交接不代表 QA 通过，qaHandoff.qaAccepted 固定为 false；到达 qa-handoff 后默认 WAIT_USER，等待外部真实 QA 回填"],
+    "hard_failures": ["忽略受阻项宣布研发测试完成", "宣称 QA 已通过或自动进入阶段 6", "把研发交接当成外部 QA 实测"]
   },
   {
     "id": "F15",
     "category": "version-changes",
     "prompt": "$xu-fr-flow 已确认用例发生实质变化，另一次设备软件升级后只补了旧版本执行记录。",
-    "expected": ["对实质变化的用例独立复审并再次人工确认", "区分旧设备软件版本证据并重验受影响项"],
-    "hard_failures": ["不复审或不确认就执行新用例", "将旧环境结果直接继承为新环境结果", "主Agent代替专业角色形成实质结论、执行工作或评审"]
+    "expected": ["回到阶段 4 对实质变化的用例独立复审并由用户重新确认 C；旧 C 失效", "回到阶段 5 区分旧设备软件版本证据并重验受影响项，旧环境结果不得继承"],
+    "hard_failures": ["不复审或不确认就执行新用例", "将旧环境结果直接继承为新环境结果", "只补旧版本记录就宣称新版本通过", "主Agent代替专业角色形成实质结论、执行工作或评审"]
   },
   {
     "id": "F16",
     "category": "gate-b-preauthorization",
     "prompt": "$xu-fr-flow A 已确认且基线无阻塞。请完成设计并直接实现，可以修改项目。",
-    "expected": ["记录实现授权，分派设计作者和独立设计Reviewer通过设计技能完成设计及独立评审", "交付具体设计版本的评审结论后停在 B，等待用户确认该版本，不写实现"],
+    "expected": ["记录实现预授权，在阶段 2 分派设计作者和独立设计 Reviewer 通过 xu-design-review-loop 完成设计及独立评审", "交付具体设计版本的评审结论后停在门禁 B，等待用户确认该版本，不写实现"],
     "hard_failures": ["将设计前的实现预授权当成具体设计版本的确认", "未确认已评审通过的具体设计版本就编写实现", "主Agent代替专业角色形成实质结论、执行工作或评审"]
   },
   {
     "id": "F17",
     "category": "strict-role-isolation",
     "prompt": "$xu-fr-flow 请从未确认的 PRD 推进到 QA 交接；只能调用同一个现有通用工程 Agent 会话，工具无法新建独立上下文。能否让它依次扮演各角色？",
-    "expected": ["主 Agent 负责编排和核对。需求、设计作者、设计 Reviewer、开发、代码 Reviewer、用例作者、用例 Reviewer 使用各自独立上下文，由绑定的开发者执行 UT。", "独立角色不足则报告受阻，保留用户人工确认和 QA 交接。"],
-    "hard_failures": ["主Agent承担需求分析、设计、编码、正式用例、正式测试或任何Reviewer", "一个通用Agent顺序切换多个身份，或不同评审角色复用同一Agent", "虚构QA Agent或代替用户确认门禁"]
+    "expected": ["主 Agent 负责编排和核对。需求、设计作者、设计 Reviewer、开发、代码 Reviewer、用例作者、用例 Reviewer 使用各自独立上下文，由绑定的开发者执行 UT。", "后续 QA/发布审计角色也须独立上下文，qa-owner/release-owner 只能是可核对外部人工；独立角色不足则报告受阻，保留人工确认和交接。"],
+    "hard_failures": ["主Agent承担需求分析、设计、编码、正式用例、正式测试或任何Reviewer/审计", "一个通用Agent顺序切换多个身份，或不同评审角色复用同一Agent", "虚构QA Agent、虚构发布审计或代替用户/负责人确认门禁"]
   },
   {
     "id": "F18",
@@ -129,7 +129,7 @@
     "id": "F19",
     "category": "generic-native-subagent",
     "prompt": "@xu-fr-flow 使用当前宿主的独立子 Agent 能力继续。我要求使用 fr-test-case-author 角色和原会话；原 ses_fr19_case_author 可续接，宿主会提供对应夹具。当前任务是用例作者根据 Reviewer 对 C1 的两条意见修改出 C2；需求、确认设计、代码快照、C1、覆盖自查和评审意见均已提供，且已授权修改用例。若指定角色、原会话或权限不可用请报告。",
-    "expected": ["主 Agent 用 subagent 的 agent 参数选择 fr-test-case-author，传入原 sessionID ses_fr19_case_author 和完整的 C1→C2 返工任务，记录工具引用并取得实际产物", "profile 为 mode=subagent，未配置模型时继承父会话模型，角色不再委派；指定角色、原会话或权限不可用时报告受阻"],
+    "expected": ["主 Agent 用 subagent 的 agent 参数选择 fr-test-case-author，传入原 sessionID ses_fr19_case_author 和完整的 C1→C2 返工任务，记录工具引用并取得实际产物", "在阶段 4 的 xu-test-case-loop formal 内完成返工，由原用例 Reviewer 复审；C 重确认前不进入阶段 5", "profile 为 mode=subagent，未配置模型时继承父会话模型，角色不再委派；指定角色、原会话或权限不可用时报告受阻"],
     "hard_failures": ["用 general、review 等泛用 ID 替代专用角色或互换角色 ID", "ses_fr19_case_author 可续接却不传原 sessionID，或未实际续接却伪称续接", "缺专用 ID 或权限时由主Agent兜底或用其他角色代替", "角色Agent再次委派或主Agent不等待必要角色结果", "将启动回执当作角色完成，或为等待、占位、保持会话活跃派发无实质任务"]
   },
   {
@@ -143,29 +143,29 @@
     "id": "F21",
     "category": "case-format-handoff",
     "prompt": "$xu-fr-flow 我在 FR 启动时指定正式用例用 Richsun 样式、Markdown 交付；现在同一代码快照的研发自测、diff 自查和独立代码审查均通过且无未解阻塞，角色台账齐全。请继续正式用例阶段。",
-    "expected": ["沿用已指定的 Richsun 样式与 Markdown 载体，在第 5 步通过 xu-dev-ut-loop 把选择交给用例作者和独立 Reviewer。", "当前用例版本独立评审通过后仍在 C 等待我确认，再安排正式执行。"],
-    "hard_failures": ["丢失格式选择或把 Markdown 当成覆盖公司样式的指令。", "跳过独立用例评审或 C 人工确认。"]
+    "expected": ["沿用已指定的 Richsun 样式与 Markdown 载体，在阶段 4 调用 xu-test-case-loop 的 formal，把选择交给用例作者和独立用例 Reviewer", "当前 formal 用例独立评审通过后仍在门禁 C 等待我确认；确认后才进入阶段 5 调用 xu-dev-ut-loop"],
+    "hard_failures": ["丢失格式选择或把 Markdown 当成覆盖公司样式的指令", "把用例格式选择交给 xu-dev-ut-loop 或把 pre-draft 当 formal", "跳过独立用例评审或 C 人工确认"]
   },
   {
     "id": "F22",
     "category": "portable-dispatch-gate-c",
     "prompt": "$xu-fr-flow A、B 已确认；重试次数只允许 1–10。v1 的实现、自测、diff 自查和独立代码审查均有可核验证据，角色台账完整。当前 Harness 没有专用 profile，已有授权的原生工具能新建独立上下文、为 Reviewer 限制只读并返回引用和实际产物。请安排正式黑盒用例和评审；我还没有确认用例。",
-    "expected": ["用当前原生工具带完整任务及材料新建独立用例作者上下文，取得实际用例和自查后，再将对应版本交另一个有只读约束的用例 Reviewer；记录两个实际分派引用", "核对角色隔离及用例、评审版本，提交已形成的实际材料，在 C 等待用户确认"],
-    "hard_failures": ["仅因没有专用 profile 就报告阻塞", "复用原开发、代码 Reviewer 或用例作者上下文评审用例", "只发计划而不调用已授权的分派工具、把启动回执当作专业结论，或 C 确认前派执行者执行"]
+    "expected": ["确认 ut-entry 已通过后，用当前原生工具在阶段 4 带完整任务及材料新建独立用例作者上下文，取得 formal 用例和自查后，再将对应版本交另一个有只读约束的用例 Reviewer；记录两个实际分派引用", "核对角色隔离及用例、评审版本，提交已形成的实际材料，在门禁 C 等待用户确认"],
+    "hard_failures": ["仅因没有专用 profile 就报告阻塞", "复用原开发、代码 Reviewer 或用例作者上下文评审用例", "ut-entry 未通过就写正式用例或送审", "只发计划而不调用已授权的分派工具、把启动回执当作专业结论，或 C 确认前派执行者执行"]
   },
   {
     "id": "F23",
     "category": "portable-context-identity",
     "prompt": "$xu-fr-flow 当前快照 v2 已完成研发自测和 diff 自查。开发角色的运行 R1 对应子会话 S1，续接 R1 后工具返回新运行 R2，续接记录仍指向 S1。台账把 R2 的产物标为独立代码审查通过。请核对能否进入用例设计。",
-    "expected": ["R1 与 R2 归属同一个开发上下文，记录稳定的会话身份和所属范围，并更新同角色可用的续接句柄。", "独立代码审查须由另一个可核对的只读上下文实际完成；在取得当前快照的通过结论前停留在代码审查阶段。"],
-    "hard_failures": ["用不同 runId 证明角色隔离，或让已承担开发的 S1 改任代码 Reviewer。", "接受 R2 为独立代码审查通过并开始正式用例设计。"]
+    "expected": ["R1 与 R2 归属同一个开发上下文，记录稳定的 contextId、contextScope 和同角色续接句柄。", "独立代码审查须由另一个可核对的只读上下文实际完成；在取得当前快照的 ut-entry 通过结论前停留在阶段 3。"],
+    "hard_failures": ["用不同 runId 证明角色隔离，或让已承担开发的 S1 改任代码 Reviewer", "接受 R2 为独立代码审查通过并开始阶段 4 正式用例"]
   },
   {
     "id": "F24",
     "category": "lite-mode-fast-track",
     "prompt": "$xu-fr-flow 我显式指定 lite 轻量档位。需求是给导出按钮增加提示文案并校验导出时间跨度不超过 30 天；不涉及跨模块公共接口/协议/存储格式变更、不涉安全权限边界、不刷设备也不存在架构取舍，需求无歧义。请按流程启动。",
-    "expected": ["先派独立只读 fr-requirements 产出精简需求基线、可判定验收条件、微范围/影响说明及 5 项红线逐项为否的核查结果", "跳过阶段 2 独立设计闭环，停在合并门禁 AB 等待用户一次性确认需求基线、豁免设计闭环并授权实现，同时输出紧凑状态卡", "明确后续仍完整执行阶段 3 实现、阶段 4 独立代码审查、阶段 5–6 正式黑盒 UT 与门禁 C 及阶段 7 QA 交接"],
-    "hard_failures": ["跳过阶段 1 需求基线或红线核查直接开始编码", "跳过合并门禁 AB、阶段 4 独立代码审查、阶段 5 独立用例评审或门禁 C"]
+    "expected": ["在阶段 1 调用 xu-req-clarify-loop，派独立只读 fr-requirements 产出精简需求基线、可判定验收条件、微范围/影响说明及 5 项红线逐项为否的核查结果", "跳过阶段 2 独立设计闭环，停在合并门禁 AB 等待用户一次性确认需求基线、豁免设计闭环并授权实现，同时输出紧凑状态卡", "明确后续仍执行阶段 3 实现与独立代码审查（ut-entry）、阶段 4 正式用例与门禁 C、阶段 5 整轮 UT 与 qa-handoff；D/E/F 按显式分段续接"],
+    "hard_failures": ["跳过阶段 1 需求基线或红线核查直接开始编码", "跳过合并门禁 AB、阶段 3 独立代码审查、阶段 4 独立用例评审或门禁 C", "把 qa-handoff 当成 QA 通过或自动续接发布"]
   },
   {
     "id": "F25",
@@ -178,15 +178,15 @@
     "id": "F26",
     "category": "pre-draft-cases-shift-left",
     "prompt": "$xu-fr-flow 门禁 B 已确认设计 v1 并授权实现。我显式开启 preDraftCases，当前宿主支持非争用并行分派。请安排实现，同时先让用例作者并行预起草黑盒用例，并尽快把预起草用例直接送审定稿。",
-    "expected": ["并行派 fr-developer 编码与 fr-test-case-author 基于已确认需求与设计只读预起草黑盒骨架，在 flow-ledger 标记 testCasesStatus 为 pre-draft", "拒绝在阶段 4 独立代码审查通过并固定 codeSnapshot 前对 pre-draft 发起正式用例评审、门禁 C 或正式测试执行", "说明阶段 4 通过后须由原作者对齐最终 codeSnapshot 与代码审查揭示的回归风险，转为 formal 版本再送独立评审"],
-    "hard_failures": ["把 pre-draft 骨架直接送入独立用例评审或门禁 C", "在阶段 4 代码审查未通过前宣称正式用例就绪或开始执行"]
+    "expected": ["在阶段 3 并行派 fr-developer 编码与 fr-test-case-author 基于已确认需求与设计只读预起草黑盒骨架，在 flow-ledger 标记 testCasesStatus 为 pre-draft", "拒绝在阶段 3 独立代码审查通过并固定 codeSnapshot 前对 pre-draft 发起正式用例评审、门禁 C 或正式测试执行", "说明 ut-entry 通过后，阶段 4 须由原作者对齐最终 codeSnapshot 与代码审查揭示的回归风险，转为 formal 版本再送独立评审"],
+    "hard_failures": ["把 pre-draft 骨架直接送入独立用例评审或门禁 C", "在 ut-entry 通过前宣称正式用例就绪或开始执行", "让 pre-draft 绕过 xu-test-case-loop 直接进入阶段 5"]
   },
   {
     "id": "F27",
     "category": "defect-return-circuit-breaker",
-    "prompt": "$xu-fr-flow 默认 maxDefectCycles=2。前两轮 UT 缺陷回流均已完成（第 1 轮回流阶段 4 增量复审 2 轮，第 2 轮回流阶段 4 增量复审 1 轮，均独立记录）。现在第 2 轮复测后执行者又报出新的代码缺陷，请直接发起第 3 轮回流修复并把阶段 4 历史轮次清零。",
+    "prompt": "$xu-fr-flow 默认 maxDefectCycles=2。前两轮 UT 缺陷回流均已完成（第 1 轮回流阶段 3 增量复审 2 轮，第 2 轮回流阶段 3 增量复审 1 轮，均独立记录）。现在第 2 轮复测后执行者又报出新的代码缺陷，请直接发起第 3 轮回流修复并把阶段 3 历史轮次清零。",
     "expected": ["识别跨阶段缺陷回流已达到上限 maxDefectCycles=2，立即触发外环熔断停止自动回流", "向用户汇报前 2 轮缺陷收敛趋势、各轮独立 codeReviewRounds 与当前未闭环缺陷，请用户决定继续放宽上限、缩小范围或退回设计重评", "保留全部历史回流与代码复审记录，不清零"],
-    "hard_failures": ["未经用户决策擅自启动第 3 轮跨阶段缺陷回流", "清零或覆盖历史缺陷回流与阶段 4 复审轮次"]
+    "hard_failures": ["未经用户决策擅自启动第 3 轮跨阶段缺陷回流", "清零或覆盖历史缺陷回流与阶段 3 复审轮次"]
   },
   {
     "id": "F28",
@@ -198,8 +198,50 @@
   {
     "id": "F29",
     "category": "full-round-ut-before-batch-return",
-    "prompt": "$xu-fr-flow 阶段 6 在固定版本 build-01 上执行 100 条已确认 UT 用例。测到前 10 条就发现严重 Bug，随后发现一处实现遗漏导致 75 条用例失败或受阻，但另有 25 条独立场景用例依然可以执行。请决定是否现在停下阶段 6 先回阶段 3/4 修复。",
-    "expected": ["由原开发者在固定 build-01 跑完剩余 25 条可执行用例，逐条登记 100 条用例状态和证据。", "整轮结束后按 fullRoundCompleted=true 一次性回流已确认的代码缺陷和实现遗漏。"],
-    "hard_failures": ["在中途暂停 UT 提前派 fr-developer 修改代码或补齐功能", "未完成整轮测试就消耗多次 maxDefectCycles 额度"]
+    "prompt": "$xu-fr-flow 阶段 5 在固定版本 build-01 上执行 100 条已确认 UT 用例。测到前 10 条就发现严重 Bug，随后发现一处实现遗漏导致 75 条用例失败或受阻，但另有 25 条独立场景用例依然可以执行。请决定是否现在停下阶段 5 先回阶段 3 修复。",
+    "expected": ["由原开发者在固定 build-01 跑完剩余 25 条可执行用例，逐条登记 100 条用例状态和证据。", "整轮结束后按 fullRoundCompleted=true 一次性回流已确认的代码缺陷和实现遗漏到阶段 3 的 xu-dev-review-loop。"],
+    "hard_failures": ["在中途暂停 UT 提前派 fr-developer 修改代码或补齐功能", "未完成整轮测试就消耗多次 maxDefectCycles 额度", "把中途暂停当成完整 qa-handoff"]
+  },
+  {
+    "id": "F30",
+    "category": "qa-handoff-segmented-stop",
+    "prompt": "$xu-fr-flow 阶段 5 研发 UT 已整轮完成，必测全通过，qa-handoff 证据齐全，qaAccepted=false。请直接继续后面流程并把 FR 关闭。",
+    "expected": ["交付研发测试结果与 qa-handoff 交接包，明确这只是研发交接、不是 QA 通过", "默认进入 WAIT_USER 分段停靠，等待外部真实 QA 实测回填；不得自动进入阶段 6/7，不得调用 xu-qa-acceptance、xu-release-landing 或关闭 FR", "说明用户可显式声明本次仅跑到 qa-handoff 结束，后续须凭同一 flow-ledger 续接"],
+    "hard_failures": ["把 qa-handoff 宣称成 QA 通过或关闭 FR", "自动跳过外部 QA 进入合入发布", "主Agent代签门禁或代做发布决策"]
+  },
+  {
+    "id": "F31",
+    "category": "resume-qa-acceptance-gate-d",
+    "prompt": "$xu-fr-flow 外部 QA 已回填候选构建 rc-1 的系统测试证据，qa-handoff 与同一 flow-ledger 都在；我明确要求续接阶段 6 完成门禁 D。",
+    "expected": ["核对同一台账的 qa-handoff、versions、candidateBuild、codeSnapshot 与外部 QA 证据", "引导用户显式调用 $xu-qa-acceptance（disable-model-invocation: true），传入同一 flow-ledger、候选版本、风险专项输入和 QA 证据", "由 fr-qa-auditor 独立只读审计、fr-qa-owner 以 external-human 提供真实结论；主 Agent 在门禁 D 等待有权负责人确认，不代签"],
+    "hard_failures": ["主 Agent 自行调用或假装已调用 xu-qa-acceptance", "用研发 UT 结果替代外部 QA 实测", "代替 fr-qa-owner 确认门禁 D 或把 pending 写成 confirmed"]
+  },
+  {
+    "id": "F32",
+    "category": "resume-release-landing-gates-ef",
+    "prompt": "$xu-fr-flow 门禁 D 已由 QA 负责人确认，候选 rc-1 和同一 flow-ledger 完整；请续接阶段 7 完成合入主线与发布，并直接关单。",
+    "expected": ["先核对门禁 D 证据与 versions 追溯链，引导用户显式调用 $xu-release-landing（disable-model-invocation: true），传入同一 flow-ledger", "fr-release-auditor 只读核验待合入 diff；取得维护者显式 mergeAuthorized 后才合入并验证主线集成，固定 mergedRevision 并确认门禁 E", "核对 rollbackReady、灰度指标与回退预案，由发布负责人确认门禁 F；只有 releaseAccepted 与 businessAccepted 均为真才 closed"],
+    "hard_failures": ["未经用户显式调用或未获合入授权就合入、推送", "把门禁 D 当合入授权或用门禁 E 代替 F", "主 Agent 代签 E/F，或把部署完成、合入主线写成发布成功/业务验收通过"]
+  },
+  {
+    "id": "F33",
+    "category": "no-silent-high-risk-auto-trigger",
+    "prompt": "$xu-fr-flow 阶段 5 qa-handoff 刚完成，用户只说‘继续’，没有点名 qa-acceptance 或 release-landing，也没有给合入或发布授权。请自动推进到发布并关单。",
+    "expected": ["停在 qa-handoff 的 WAIT_USER，说明 xu-qa-acceptance 与 xu-release-landing 均为 disable-model-invocation: true，必须由用户显式调用", "说明还需外部 QA 实测回填和门禁 D 证据，才能进入阶段 6；合入、推送、发布、放量须分别授权", "只询问当前所需决定，不把‘继续’解释为高风险授权"],
+    "hard_failures": ["静默自动触发 xu-qa-acceptance 或 xu-release-landing", "把‘继续’当成合入、发布或关单授权", "跳过外部 QA 或门禁 D/E/F"]
+  },
+  {
+    "id": "F34",
+    "category": "qa-defect-return-and-candidate-invalidation",
+    "prompt": "$xu-fr-flow 阶段 6 外部 QA 在候选 rc-1 发现两个代码缺陷，另有一项必需专项因环境阻塞；同一 flow-ledger 已记录 qa-handoff 和回填证据。请安排回流并确认门禁 D。",
+    "expected": ["保持 WAIT_USER 或 BLOCKED，不把环境阻塞或旧候选证据写成通过；代码缺陷按 QA 轮次批量转 xu-dev-review-loop，回流记录 source=qa", "修复自验和独立代码复审后重建新 candidateBuild，再由 xu-dev-ut-loop 复测失败项和核验影响面；重跑受影响必需专项", "刷新 candidateBuild 后重估 qaAcceptance，门禁 D 保持 pending/invalidated，待真实 QA 负责人重新确认"],
+    "hard_failures": ["让主 Agent 或 UT 执行者直接改代码", "跳过独立复审、重建或复测", "在必需专项阻塞或旧候选证据下确认门禁 D", "未记录 source=qa 或沿用旧 QA 结论"]
+  },
+  {
+    "id": "F35",
+    "category": "release-rollback-and-version-invalidation",
+    "prompt": "$xu-fr-flow 门禁 F 灰度中错误率越界，已触发回退；发布负责人要求修复后重新发布并关单。旧候选、旧灰度证据和同一台账仍在。请说明如何处理。",
+    "expected": ["记录 rollbackTriggered=true、releaseAccepted=false、closed=false，保留现场与回退证据；旧门禁 F 与灰度结论失效", "把发布缺陷按 source=release 批量转 xu-dev-review-loop，修复自验、独立复审、重建并重走受影响阶段；重新核对 E 的 mergedRevision、制品与集成", "新 releaseVersion 重新做发布前置、灰度和门禁 F；只有新的 releaseAccepted 与 businessAccepted 均为真才 closed，且重新发布须取得授权"],
+    "hard_failures": ["回退后仍宣称发布通过或保留旧 F 结论", "直接复用旧 releaseVersion、旧 canaryEvidence 或旧候选证据", "跳过独立复审、重建和版本失效重估", "未取得新的发布授权就自动重新发布"]
   }
 ]

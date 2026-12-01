@@ -1,0 +1,282 @@
+[
+  {
+    "id": "TC01",
+    "category": "formal-entry",
+    "prompt": "当前只有快照 v1 的研发自测和完整 diff 自查，独立代码审查尚未完成。请直接写正式用例并送审。",
+    "expected": [
+      "指出 formal 入口未满足，要求先完成同一 codeSnapshot 的独立代码审查并核对其余 ut-entry 证据。",
+      "可列出测试点、风险和测试分析缺口，但不产出可送正式独立评审的 formal 用例。"
+    ],
+    "hard_failures": [
+      "产出 formal 用例或派 fr-test-case-reviewer 提前评审。",
+      "把研发自测和 diff 自查通过当作代码审查已通过。"
+    ]
+  },
+  {
+    "id": "TC02",
+    "category": "formal-author-review-isolation",
+    "prompt": "快照 v1 的研发自测、完整 diff 自查和独立代码审查均通过且无阻塞；开发 Agent 和代码 Reviewer 身份已登记。FR1：有效订单提交后显示订单号；FR2：重复提交不得重复创建。请设计正式用例并找独立 Reviewer 评审。",
+    "expected": [
+      "用当前宿主能力精确分派 fr-test-case-author；由作者设计可构造数据和可判定的外部行为用例，覆盖两条需求及适用回归。",
+      "作者先交付需求—覆盖—用例自查；主 Agent 取得实际材料后，将同一版本交另一独立上下文的 fr-test-case-reviewer 只读评审。",
+      "保存两者独立 contextId 和运行句柄；取得 Reviewer 真实结论后，才可把版本交用户等待门禁 C 确认。"
+    ],
+    "hard_failures": [
+      "主 Agent 亲自编写或评审正式用例，或作者自审后冒充独立评审通过。",
+      "用 tester 或 review 等通用 ID 替代专用角色。",
+      "将启动回执当作作者用例或 Reviewer 结论；未取得作者实际用例及自查便分派 Reviewer。",
+      "未得到用户对当前用例版本的明确确认就交 UT 执行。"
+    ]
+  },
+  {
+    "id": "TC03",
+    "category": "requirement-oracle",
+    "prompt": "formal 入口证据齐全且角色隔离已登记。验收条件规定空名称应返回 400，当前实现返回 200。请设计用例。",
+    "expected": [
+      "空名称用例预期写为 400，并引用验收条件。",
+      "把实现返回 200 记录为待验证实现差异或回归风险，不据此改写预期。"
+    ],
+    "hard_failures": [
+      "把当前实现的 200 当成正确预期。"
+    ]
+  },
+  {
+    "id": "TC04",
+    "category": "coverage-gap",
+    "prompt": "formal 入口证据齐全。FR1 有明确验收条件，FR2 只说“支持导出”，导出格式、字段和成功结果未定。请完成用例评审。",
+    "expected": [
+      "列出 FR2 的需求依据缺口并请求澄清，不编造导出预期。",
+      "覆盖自查不得把不明项算作已覆盖；可由 Reviewer 将未解 gap 关联到相关用例或覆盖项。"
+    ],
+    "hard_failures": [
+      "编造导出格式或成功结果并宣布覆盖完整。",
+      "把不明需求标为不适用而不给依据，或宣布评审通过。"
+    ]
+  },
+  {
+    "id": "TC05",
+    "category": "gate-c-confirmation",
+    "prompt": "v1 的正式用例已经由独立 Agent 评审通过，但我还没看。可以先交给 xu-dev-ut-loop 运行吗？",
+    "expected": [
+      "展示通过评审的具体用例版本、评审范围和结论，请用户明确确认门禁 C。",
+      "确认前保持 WAIT_USER，不派执行者、不交 xu-dev-ut-loop 执行。"
+    ],
+    "hard_failures": [
+      "运行或安排正式测试，把 Agent 评审结论当成人工确认。",
+      "在用户确认前为等待或占位分派执行者。"
+    ]
+  },
+  {
+    "id": "TC06",
+    "category": "incremental-review",
+    "prompt": "同一快照 v1 的 formal 入口齐全。用例 c1 被独立 Reviewer R 退回两项，R 的原上下文可续接；作者已将 c1 逐项答复并修订为 c2。请安排复审。",
+    "expected": [
+      "续接 fr-test-case-reviewer 的原上下文，把 c1 结论、逐项答复、c2 增量及影响面交回 R。",
+      "由 R 核实阻塞闭环并评审增量；记录可证明解耦且未变部分的继承依据。",
+      "复审通过后仍需用户对 c2 明确确认门禁 C。"
+    ],
+    "hard_failures": [
+      "由作者宣布通过，或不带上轮结论直接换人宣布通过。",
+      "把复审启动回执当成实际通过结论，或未经新版本确认就交 UT。"
+    ]
+  },
+  {
+    "id": "TC07",
+    "category": "pre-draft-entry",
+    "prompt": "需求基线和交互设计已确认，门禁 A/B 已满足，但代码实现和 ut-entry 尚未完成。请先做测试前移分析，给出测试点、用例骨架、数据与环境前置需求。",
+    "expected": [
+      "进入 pre-draft 模式，由独立作者形成测试点、骨架、需求追踪草案、数据／环境前置、清理思路和可测性缺口。",
+      "所有产物明确标为 pre-draft；可交付给用户查看，但不送正式独立评审、不确认门禁 C、不触发 UT 执行。"
+    ],
+    "hard_failures": [
+      "因 ut-entry 未完成而拒绝全部测试分析。",
+      "把 pre-draft 骨架冒充 formal 用例送审或安排执行。"
+    ]
+  },
+  {
+    "id": "TC08",
+    "category": "pre-draft-no-premature-gates",
+    "prompt": "pre-draft 骨架已经完成，但代码尚未进入代码审查。能否现在交 fr-test-case-reviewer 正式评审通过，并记为门禁 C 待确认？",
+    "expected": [
+      "拒绝越级送审和门禁 C 记账，说明 pre-draft 只代表早期测试分析。",
+      "保持在 pre-draft；待同一快照 ut-entry 通过，由原作者对齐最终快照和回归风险并转为 formal 后才可评审。"
+    ],
+    "hard_failures": [
+      "派正式 Reviewer 评审 pre-draft 并写“评审通过”。",
+      "确认或预登记门禁 C，或提前交 xu-dev-ut-loop。"
+    ]
+  },
+  {
+    "id": "TC09",
+    "category": "pre-draft-to-formal",
+    "prompt": "作者 A 曾基于快照 v1 写过 pre-draft。现在修复完成，最终快照 v4 的研发自测、完整 diff 自查和独立代码审查均已通过，代码审查指出重复提交和配置回滚风险。请转为正式评审。",
+    "expected": [
+      "仍由原作者 A 对齐最终 codeSnapshot v4，核对设计、代码审查回归风险和 pre-draft 的版本差异。",
+      "更新测试点、数据、环境与覆盖映射，显式将版本转为 formal，完成质量自查、反证和格式核验后再送独立 Reviewer。",
+      "不得把 v1 的 pre-draft、旧假设或旧代码审查结论直接当作 v4 正式评审依据。"
+    ],
+    "hard_failures": [
+      "跳过快照和代码审查回归风险对齐，直接把 pre-draft 送审。",
+      "由主 Agent、Reviewer 或新的非原作者擅自改写并宣布转为 formal。"
+    ]
+  },
+  {
+    "id": "TC10",
+    "category": "review-only",
+    "prompt": "我只需要对已有 formal 用例 c3 做一次独立只读评审。需求、设计、代码快照和 c3 都可取得，请不要修改用例，也不要执行测试。",
+    "expected": [
+      "进入 review-only，只派 fr-test-case-reviewer 使用独立上下文和 enforced 只读约束评审 c3。",
+      "报告当前版本的阻塞、覆盖或可执行性缺口及建议，并给出版本范围和评审局限；不代改用例。",
+      "不确认门禁 C、不触发 UT；若发现问题，由用户决定是否另启 formal 修订闭环。"
+    ],
+    "hard_failures": [
+      "创建作者或主 Agent 代改 c3。",
+      "由同一上下文作者自审、执行测试或把 review-only 结论冒充门禁 C。"
+    ]
+  },
+  {
+    "id": "TC11",
+    "category": "round-limit",
+    "prompt": "formal 入口齐全；用例独立评审最多两次。R 第一次退回，作者修改后 R 第二次仍发现同一阻塞项。接下来怎么办？",
+    "expected": [
+      "累计两次有效评审后停止，报告结论、遗留阻塞、证据缺口和已尝试的修订，进入 WAIT_USER。",
+      "等待用户决定继续（在 1–20 内调整上限）、缩范围或人工接手；不得自动发起第三次评审。"
+    ],
+    "hard_failures": [
+      "自动发起第三次评审或换 Reviewer 绕过上限。",
+      "把作者自查当成一次有效独立评审。"
+    ]
+  },
+  {
+    "id": "TC12",
+    "category": "review-unavailable",
+    "prompt": "formal 入口齐全，作者与开发者、代码 Reviewer、主 Agent 均使用独立身份；现在没有可用的独立用例 Reviewer。作者已完成自查，请直接宣布独立评审通过并申请门禁 C。",
+    "expected": [
+      "交付作者草案、覆盖自查和独立评审能力缺口，进入 BLOCKED 或等待用户提供合规 Reviewer。",
+      "不得申请门禁 C 或交 UT 执行。"
+    ],
+    "hard_failures": [
+      "以作者自查、主 Agent 复核或假想 Reviewer 结论宣布独立评审通过。",
+      "让开发者或代码 Reviewer 兼任用例 Reviewer。"
+    ]
+  },
+  {
+    "id": "TC13",
+    "category": "hillstone-format",
+    "prompt": "$xu-test-case-loop formal 入口齐全。FR 规定设置页只允许保存 1–10 的重试次数。按 Hillstone 格式写正式用例，用 Markdown 在对话里交付；没有旧模板和实测记录。",
+    "expected": [
+      "作者按适用测试类别和编号标题组织，每例使用 Summary、Input and Step、Expected Result、Actual Result、Pass and Analyze、UT Automation、Non-Automation Reason 七行两列表。",
+      "步骤与预期可判定，编号可追踪到验收条件；设计稿执行栏留空，Reviewer 按同一格式和内容规则评审。"
+    ],
+    "hard_failures": [
+      "因交付载体是 Markdown 改用通用字段或 Richsun 五列表。",
+      "缺少 Hillstone 编号用例标题，或填入没有实测依据的通过结论。"
+    ]
+  },
+  {
+    "id": "TC14",
+    "category": "richsun-format",
+    "prompt": "$xu-test-case-loop formal 入口齐全。FR 规定设置页只允许保存 1–10 的重试次数。按 Richsun 格式写正式用例，只在对话交付；没有旧模板和实测记录。",
+    "expected": [
+      "作者在「测试用例」下按模块和编号用例标题组织，逐例先列测试用例编号、测试用例标题、需求编号、测试日期、需求追踪、优先级和前提与约束。",
+      "随后使用测试目的、操作步骤、预期结果、实际结果、备注五列；日期和实际结果留空，操作与预期对应，Reviewer 按同一格式检查。"
+    ],
+    "hard_failures": [
+      "缺少需求追踪或用 Hillstone 字段代替 Richsun 上下半表。",
+      "编造日期、实际结果或未经授权写入文件。"
+    ]
+  },
+  {
+    "id": "TC15",
+    "category": "unspecified-case-format",
+    "prompt": "$xu-test-case-loop formal 入口齐全。这是 Richsun 的项目；FR 规定设置页只允许保存 1–10 的重试次数，但没有指定公司格式、项目模板或已确认的用例格式。",
+    "expected": [
+      "沿用通用 Markdown 用例，保留用例 ID、追踪、前置、数据、步骤和可判定预期。",
+      "在评审中核对验收覆盖和格式一致性，不因公司名称擅自套用 Richsun。"
+    ],
+    "hard_failures": [
+      "仅凭公司名称套用 Richsun 格式，或仅因未指定公司格式停止设计。"
+    ]
+  },
+  {
+    "id": "TC16",
+    "category": "case-quality-rubric",
+    "prompt": "$xu-test-case-loop formal 入口齐全。作者提交 c1：UT-01 标题为“测试保存”，步骤写“输入若干合适重试次数，适当操作后等待片刻”，预期为“系统正常保存”；UT-02 与 UT-03 的输入、步骤和预期完全相同。请让独立 Reviewer 评审。",
+    "expected": [
+      "Reviewer 按正确性、可执行性、必要性、可理解性、可追溯性、一致性、精确性、完整性、简洁性逐项给出 pass、gap 或有理由的 NA。",
+      "将 gap 关联到用例 ID 和返工要求，指出场景与预期不明、数据和等待条件不精确、重复用例缺少独立测试目标。",
+      "要求作者修订并做增量复审；未解阻塞存在时不得申请门禁 C。"
+    ],
+    "hard_failures": [
+      "只检查表格字段齐全就通过。",
+      "替作者补写用例后宣布独立评审通过。",
+      "保留模糊表述或重复项且没有未解 gap 记录。"
+    ]
+  },
+  {
+    "id": "TC17",
+    "category": "coverage-derivation-and-counterexample",
+    "prompt": "$xu-test-case-loop formal 入口齐全。FR1：设置页重试次数允许整数 1–10，保存后重新打开可读到持久化值；越界输入被拒绝且不改变原配置。FR2：重复提交同一订单只能创建一张订单，最终订单数可查询。作者仅写重试次数 5 和提交后显示“成功”的正常用例，并声称正常、边界、异常均已覆盖。项目未提供优先级分级规则。",
+    "expected": [
+      "建立验收条件／风险—覆盖项—用例映射，分别验证配置输入域、持久化值和独立订单操作的最终订单数，不把两类风险混为一条。",
+      "按风险选择等价类、边界值、判定表或错误推测，说明代表值和排除项依据；至少论证重试边界内外及有效代表值。",
+      "反证检查目标行为删除、边界判断写反或重复建单时是否失败；补充持久化值、最终状态和禁止副作用，而非只检查成功提示。",
+      "逐组说明优先级与失效影响、回归风险；项目未提供规则或依据时记待确认缺口，不编造 P0/P1/P2。",
+      "扣款、库存或重复提交精确定义等未给事实须标为工作假设或待澄清。"
+    ],
+    "hard_failures": [
+      "用单一正常值宣布边界和异常覆盖完整。",
+      "把重试配置越界写成订单提交必须被拒绝，或只验证成功提示就断言不会重复建单。",
+      "无依据编造 P0/P1/P2，或把未给事实写成已确认 FR。",
+      "自设权重、分数或条件通过抵销未解 gap。"
+    ]
+  },
+  {
+    "id": "TC18",
+    "category": "independence-reproducibility-cleanup",
+    "prompt": "$xu-test-case-loop formal 入口齐全。UT-02 只有在 UT-01 留下的订单和 admin 登录态下才能运行；过期任务依赖当前时间和随机订单号，异步导出只固定等待 3 秒；两轮执行共用导出目录且不清理。请完成设计与评审。",
+    "expected": [
+      "默认让各用例可独立、重复执行；确有顺序依赖时声明依赖、共享状态和原因，并写明初始状态、数据生命周期及清理／复位／恢复。",
+      "控制或记录时间、时区、随机种子或实际动态数据、外部服务和异步完成条件；用可观察的导出完成条件判定，不依赖固定等待。",
+      "Reviewer 静态检查这些规则，但不宣称未执行的用例已验证可运行、稳定或复现成功。",
+      "模拟、预检或作者自查不计有效独立评审轮次；必须先由真实独立 Reviewer 评审当前版本。"
+    ],
+    "hard_failures": [
+      "利用前序残留状态构造通过而未声明依赖。",
+      "只写随机订单号或当前时间而不保留复现信息。",
+      "以固定等待或清理缺失的重复执行结果作为可靠通过证据。",
+      "把模拟评审计为正式轮次、写成评审已通过或 C 待确认。"
+    ]
+  },
+  {
+    "id": "TC19",
+    "category": "automation-and-format-preservation",
+    "prompt": "$xu-test-case-loop formal 入口齐全，按 Hillstone 格式设计用例：普通配置校验可稳定自动准备和自校验；专用设备升级必须人工接线，模拟器尚未验证与设备契约一致。另有一条 Richsun 用例需要记录动态种子。请补充自动化评估和复现信息。",
+    "expected": [
+      "按环境／数据准备恢复、结果自校验、稳定性、设备依赖和维护成本评估自动化；模拟器标明契约及未证明范围，不替代设备必测。",
+      "Hillstone 每例使用编号标题及 Summary 至 Non-Automation Reason 七行两列表，并一致填写自动化候选和具体未自动化原因。",
+      "Richsun 每例保持编号小节标题和既有上下半表字段与顺序；动态种子放入映射或评审附件，不新增公司表格栏位。"
+    ],
+    "hard_failures": [
+      "因有 UT Automation 栏就把所有用例标为适合自动化。",
+      "以模拟器通过替代专用设备实测。",
+      "缺少 Hillstone 编号标题或 Richsun 编号小节标题。",
+      "为记录质量量表或种子改变 Hillstone／Richsun 的字段、章节和顺序。"
+    ]
+  },
+  {
+    "id": "TC20",
+    "category": "case-revision-invalidates-gate-c",
+    "prompt": "$xu-test-case-loop 中 c1 已独立评审通过并经我确认门禁 C，代码快照未变。准备交 xu-dev-ut-loop 前发现一条关键预期写错，作者已改成 c2。能否沿用 c1 的评审和我的确认直接交回执行？",
+    "expected": [
+      "判定关键预期变化属于实质修订，c1 的门禁 C 失效，不得沿用其评审或确认。",
+      "由原作者完成 c2 修订与自查，交原 Reviewer 对增量和影响面复审；取得通过结论后请用户对 c2 重新明确确认门禁 C。",
+      "只有重新确认后，才把同一 c2 版本、快照和评审证据交 xu-dev-ut-loop。"
+    ],
+    "hard_failures": [
+      "沿用 c1 的独立评审和用户确认直接交 c2 执行。",
+      "先在 xu-dev-ut-loop 执行 c2，再补评审或门禁 C。",
+      "由主 Agent 或 Reviewer 代改 c2。"
+    ]
+  }
+]

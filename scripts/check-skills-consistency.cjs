@@ -6,16 +6,25 @@ const path = require("node:path");
 
 const ORCHESTRATION_SKILLS = [
   "xu-fr-flow",
+  "xu-req-clarify-loop",
   "xu-design-review-loop",
   "xu-dev-review-loop",
+  "xu-test-case-loop",
   "xu-dev-ut-loop",
+  "xu-qa-acceptance",
+  "xu-release-landing",
 ];
 const STANDALONE_SKILLS = [
+  "xu-req-clarify-loop",
   "xu-design-review-loop",
   "xu-dev-review-loop",
+  "xu-test-case-loop",
   "xu-dev-ut-loop",
+  "xu-qa-acceptance",
+  "xu-release-landing",
 ];
 const UT_FULL_ROUND_SKILLS = ["xu-fr-flow", "xu-dev-ut-loop"];
+const EXPLICIT_ONLY_SKILLS = ["xu-fr-flow", "xu-qa-acceptance", "xu-release-landing"];
 
 const REQUIRED_CLAUSES = [
   {
@@ -84,6 +93,11 @@ function walkFiles(dirPath) {
 
 function stripCodeFences(markdownText) {
   return markdownText.replace(/```[\s\S]*?```/g, "");
+}
+
+function extractFrontmatter(markdownText) {
+  const match = markdownText.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  return match ? match[1] : "";
 }
 
 function findOverlongProseLines(markdownText) {
@@ -220,6 +234,30 @@ function checkSkillsConsistency(repoRoot) {
       continue;
     }
 
+    if (EXPLICIT_ONLY_SKILLS.includes(skillName)) {
+      const frontmatter = extractFrontmatter(fs.readFileSync(skillMdPath, "utf8"));
+      if (!/^\s*disable-model-invocation:\s*true\s*$/m.test(frontmatter)) {
+        addFailure(
+          failures,
+          "EXPLICIT_INVOCATION_REQUIRED",
+          `${skillName}/SKILL.md`,
+          `Skill "${skillName}" must set "disable-model-invocation: true" in frontmatter`
+        );
+      }
+      const openAiYamlPath = path.join(skillDir, "agents", "openai.yaml");
+      if (fs.existsSync(openAiYamlPath)) {
+        const yamlContent = fs.readFileSync(openAiYamlPath, "utf8");
+        if (!/^\s*allow_implicit_invocation:\s*false\s*$/m.test(yamlContent)) {
+          addFailure(
+            failures,
+            "EXPLICIT_INVOCATION_YAML_MISMATCH",
+            `${skillName}/agents/openai.yaml`,
+            `Skill "${skillName}" must set "allow_implicit_invocation: false" in agents/openai.yaml`
+          );
+        }
+      }
+    }
+
     const requiredRefs =
       skillName === "xu-fr-flow"
         ? ["references/requirements-and-stages.md", "references/subagent-dispatch.md"]
@@ -324,5 +362,6 @@ module.exports = {
   findOverlongProseLines,
   ORCHESTRATION_SKILLS,
   STANDALONE_SKILLS,
+  EXPLICIT_ONLY_SKILLS,
   REQUIRED_CLAUSES,
 };

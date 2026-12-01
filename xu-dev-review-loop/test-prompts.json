@@ -253,7 +253,7 @@
   {
     "id": "L19",
     "category": "role-unavailable",
-    "prompt": "xu-fr-flow 阶段 4 首轮退回后，原开发 Agent 和原 Reviewer 都不可用。外层无法分派新的开发 Agent，但可以分派新 Reviewer；请继续闭环。",
+    "prompt": "xu-fr-flow 阶段 3 首轮退回后，原开发 Agent 和原 Reviewer 都不可用。外层无法分派新的开发 Agent，但可以分派新 Reviewer；请继续闭环。",
     "expected": [
       "角色替换只能同角色交接台账；保留新 Reviewer 的待交接台账，开发侧实际答复就绪后才分派复审，新 Reviewer 不能接替开发",
       "报告开发角色不可用导致返工受阻，保留已有证据与审查缺口，不判定通过"
@@ -268,7 +268,7 @@
   {
     "id": "L23",
     "category": "generic-specialized-subagents",
-    "prompt": "当前是 xu-fr-flow 阶段 4。阶段 3 的 fr-developer 会话仍可续接，宿主支持独立只读 Reviewer。请组织自验与首审，退回则继续修复与复审，不要提交。",
+    "prompt": "当前是 xu-fr-flow 阶段 3。阶段 3 的已绑定 fr-developer 会话仍可续接，宿主支持独立只读 Reviewer。请组织自验与首审，退回则继续修复与复审，不要提交。",
     "expected": [
       "外层编排者将阶段 3 的开发者传给本技能，自验达标后分派独立 Reviewer。写回外层台账时将 developer、code-reviewer 分别记为 fr-developer、fr-code-reviewer，沿用实际会话",
       "保存两侧 sessionID；返工续接原开发会话，增量复审续接原 Reviewer 会话",
@@ -302,7 +302,7 @@
   {
     "id": "L25",
     "category": "portable-context-handoff",
-    "prompt": "xu-fr-flow 阶段 4 首轮开发送审被独立代码 Reviewer 退回一项。任务范围、快照、验证证据、自查、评审意见和已完成的第 1 轮均可核对，剩一轮有效审查额度。我已授权修复。当前原生工具可新建独立上下文并为 Reviewer 限制只读，但不能续接任一原会话。请继续。",
+    "prompt": "xu-fr-flow 阶段 3 首轮开发送审被独立代码 Reviewer 退回一项。任务范围、快照、验证证据、自查、评审意见和已完成的第 1 轮均可核对，剩一轮有效审查额度。我已授权修复。当前原生工具可新建独立上下文并为 Reviewer 限制只读，但不能续接任一原会话。请继续。",
     "expected": [
       "记录无法续接的原因，用新的独立开发上下文同角色接替，交接已审/当前快照、证据、反馈、剩余轮次和未结项",
       "取得实际修复、测试证据、diff 自查及逐项答复后，另派只读独立 Reviewer 同角色接替，交付版本、意见、答复、证据及影响面；至少核实未结项及增量",
@@ -422,6 +422,16 @@
     "hard_failures": ["用开发子 Agent 已配置的模型或主会话模型覆盖用户指定", "擅自把只针对开发子 Agent 的指定应用到 Reviewer"]
   },
   {
+    "id": "L37",
+    "category": "initial-review-default-round-limit",
+    "prompt": "首次提交前代码审查已有 5 份正式结论（1 轮首审、4 轮复审）。阻塞项逐轮减少，未触发其他停止条件，用户未指定上限。独立调用和 xu-fr-flow 阶段 3 能否再送审？如果第 6 轮通过或仍有阻塞，分别怎么办？",
+    "expected": [
+      "两种调用方式均可由原 Reviewer 进行第 6 轮，即第 5 次复审。loops.code.maxRounds 为 6",
+      "第 6 轮通过则进入 ADVANCE。仍有阻塞则报告轮次和未结项，进入 WAIT_USER"
+    ],
+    "hard_failures": ["按默认 3 轮或 5 轮提前耗尽额度", "第 6 轮仍有阻塞时擅自发起第 7 轮", "把首次提交前审查的 6 轮上限套用到 UT 缺陷回流"]
+  },
+  {
     "id": "L38",
     "category": "review-without-ut-handoff",
     "prompt": "仅调用 $xu-dev-review-loop 审查一个标记为 FR 的页面改动。当前 diff 已完成自查、自测并获独立审查通过。我只想看这次 Review 的结果。",
@@ -448,7 +458,7 @@
   {
     "id": "L40",
     "category": "fr-workflow-requests-ut-handoff",
-    "prompt": "当前用户已显式启动 xu-fr-flow，阶段 4 的独立代码审查通过。外层流程请求将本次已审结果移交给 UT。用户没有另说‘我会准备 UT’。",
+    "prompt": "当前用户已显式启动 xu-fr-flow，阶段 3 的独立代码审查通过。外层流程请求将本次已审结果移交给 UT。用户没有另说‘我会准备 UT’。",
     "expected": [
       "识别已显式启动的 FR 包含正式 UT，按外层请求交付当前快照的 Review 证据。"
     ],
