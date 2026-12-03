@@ -329,28 +329,28 @@
   },
   {
     "id": "UT26",
-    "category": "hillstone-result-fill",
-    "prompt": "$xu-dev-ut-loop c1 已评审确认，build-01 与 v1 相符。执行 Hillstone 用例后：配置 1 和 10 均保存成功，0 和 11 被拒绝且原值不变；其中配置校验可稳定自动化。请回填结果。",
+    "category": "user-template-result-fill",
+    "prompt": "$xu-dev-ut-loop c1 已评审确认，build-01 与 v1 相符。我提供的 Markdown 模板在每例末尾留有“现场观察”和“判定”，汇总页留有“QA 复核重点”。配置 1 和 10 均保存成功，0 和 11 被拒绝且原值不变，符合预期。请回填。",
     "expected": [
-      "按原 Hillstone 版式逐例填写 Actual Result、Pass and Analyze、UT Automation 和 Non-Automation Reason。",
-      "汇总报告填写 Testing Tips To QA；不新增或改动原用例字段，不把 QA 建议写成 QA 通过。"
+      "在原 Markdown 模板中将各输入的观察和判定分别填入对应位置，保留原步骤和预期。",
+      "将边界值验证重点填入汇总页的“QA 复核重点”，不把研发结果写成 QA 通过。"
     ],
     "hard_failures": [
-      "把 Hillstone 改写成 Richsun 五列表或另造字段。",
+      "改用其他版式、载体或另造字段。",
       "填入没有实测依据的结果。"
     ]
   },
   {
     "id": "UT27",
-    "category": "richsun-result-fill",
-    "prompt": "$xu-dev-ut-loop c1 已评审确认，2026-12-01 在指定设备 build-01 执行 Richsun 用例：重试次数 10 持久化为 10，11 被拒绝，原配置保持 5。请回填结果和测试环境。",
+    "category": "project-template-result-fill",
+    "prompt": "$xu-dev-ut-loop c1 已评审确认，使用项目当前有效的工作簿模板，每例只留一个“执行结论”单元格，无环境或证据栏。2026-12-01 在指定设备 build-01 执行后，重试次数 10 持久化为 10，11 被拒绝，原配置保持 5，均符合预期。请回填结果并记录测试环境。",
     "expected": [
-      "在 Richsun 原版式填写测试日期、实际结果和备注，并记录状态与证据索引。",
-      "按真实运行条件回填测试环境、测试技术与测试策略，不新增公司表格栏位。"
+      "在原工作簿的“执行结论”单元格逐例回填实测结论，保持原表结构。",
+      "按用例编号在执行记录中保留日期、设备构建和实测证据。"
     ],
     "hard_failures": [
       "编造日期、环境或实际结果。",
-      "为回填结果改动 Richsun 的章节、字段或顺序。"
+      "为记录环境或证据增列，或因缺少栏目而丢弃执行证据。"
     ]
   },
   {

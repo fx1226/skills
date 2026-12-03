@@ -1,4 +1,4 @@
 interface:
   display_name: "Xu Test Case Loop"
-  short_description: "编排测试分析、用例预起草、正式编写和独立只读评审闭环"
-  default_prompt: "使用 $xu-test-case-loop 按 pre-draft、formal 或 review-only 模式分析需求并编写、评审测试用例；formal 模式先核对 ut-entry，独立评审通过后等待我确认门禁 C，再交 xu-dev-ut-loop 执行。"
+  short_description: "FR 阶段用例预起草、正式定稿、独立只读评审闭环与门禁 C 推进"
+  default_prompt: "使用 $xu-test-case-loop，按 xu-write-test-case 规范组织用例作者与独立只读 Reviewer 完成预起草、正式评审或单次只读评审，直至准备门禁 C 确认。"

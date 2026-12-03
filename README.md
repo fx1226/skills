@@ -15,7 +15,8 @@ Private collection of Agent Skills used for software engineering work.
 | [`xu-req-clarify-loop`](xu-req-clarify-loop/SKILL.md) | Engineering | Read-only requirements clarification, feasibility check, `lite` redline evaluation and Gate A/AB confirmation |
 | [`xu-design-review-loop`](xu-design-review-loop/SKILL.md) | Engineering | Role-isolated technical design and independent read-only review with bounded rework and explicit human approval |
 | [`xu-dev-review-loop`](xu-dev-review-loop/SKILL.md) | Engineering | Role-isolated development, self-testing and diff review, followed by independent code review and bounded incremental re-review |
-| [`xu-test-case-loop`](xu-test-case-loop/SKILL.md) | Engineering | Shift-left `pre-draft`, formal test-case authoring and independent read-only review (Hillstone/Richsun/Markdown) through Gate C |
+| [`xu-write-test-case`](xu-write-test-case/SKILL.md) | Engineering | Standalone guide for writing, revising, and self-checking concise, peer-oriented test cases |
+| [`xu-test-case-loop`](xu-test-case-loop/SKILL.md) | Engineering | FR shift-left pre-drafting, formal case loop, and independent read-only review through Gate C (backed by `xu-write-test-case`) |
 | [`xu-dev-ut-loop`](xu-dev-ut-loop/SKILL.md) | Engineering | Full-round developer black-box UT execution on Gate C confirmed cases, batch defect rework, retest and QA handoff |
 | [`xu-qa-acceptance`](xu-qa-acceptance/SKILL.md) | Engineering | Explicit QA handoff verification, risk-based special checks, QA defect routing and Gate D candidate acceptance evidence |
 | [`xu-release-landing`](xu-release-landing/SKILL.md) | Engineering | Explicit candidate freeze, pre-merge diff verification and Gate E merge control, followed by canary/rollback and Gate F closeout |

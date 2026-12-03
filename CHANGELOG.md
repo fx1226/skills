@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Extract a standalone, flow-agnostic test-case writing skill (`xu-write-test-case`) calibrated for peer R&D and QA readers, structured around writing principles, quality-attribute dimensions (ISO 25010 / Huawei CodeArts TestPlan 2.12), per-section rules (with strictly optional user-defined case levels), and self-check guardrails; slim down `xu-test-case-loop` to focus on FR `pre-draft` / `formal` / `review-only` orchestration and Gate C backed by `xu-write-test-case`, and replace hardcoded Hillstone/Richsun formats with generic user/project template adaptation across `xu-test-case-loop`, `xu-dev-ut-loop`, and `xu-fr-flow`.
 - Split the monolithic FR delivery flow into 1 lean end-to-end router (`xu-fr-flow`, `A`–`F` with staged stop at `qa-handoff`) plus 7 standalone stage skills (`xu-req-clarify-loop`, `xu-design-review-loop`, `xu-dev-review-loop`, `xu-test-case-loop`, `xu-dev-ut-loop`, `xu-qa-acceptance`, `xu-release-landing`) backed by `xu-code-review`.
 - Add `xu-req-clarify-loop` (`standard` / `lite` five-redline check / `audit-only`), `xu-test-case-loop` (shift-left `pre-draft` / formal Gate C loop / `review-only` with Hillstone and Richsun formats), and explicit-only `xu-qa-acceptance` (Gate D) and `xu-release-landing` (Gates E and F).
 - Slim down `xu-dev-ut-loop` to focus on Gate C confirmed-case full-round execution, batch defect rework, retest and QA handoff, and align `xu-design-review-loop` and `xu-dev-review-loop` with the split handoff boundaries and multi-source defect returns (`ut` / `qa` / `release`).

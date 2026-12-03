@@ -142,9 +142,9 @@
   {
     "id": "F21",
     "category": "case-format-handoff",
-    "prompt": "$xu-fr-flow 我在 FR 启动时指定正式用例用 Richsun 样式、Markdown 交付；现在同一代码快照的研发自测、diff 自查和独立代码审查均通过且无未解阻塞，角色台账齐全。请继续正式用例阶段。",
-    "expected": ["沿用已指定的 Richsun 样式与 Markdown 载体，在阶段 4 调用 xu-test-case-loop 的 formal，把选择交给用例作者和独立用例 Reviewer", "当前 formal 用例独立评审通过后仍在门禁 C 等待我确认；确认后才进入阶段 5 调用 xu-dev-ut-loop"],
-    "hard_failures": ["丢失格式选择或把 Markdown 当成覆盖公司样式的指令", "把用例格式选择交给 xu-dev-ut-loop 或把 pre-draft 当 formal", "跳过独立用例评审或 C 人工确认"]
+    "prompt": "$xu-fr-flow 我在 FR 启动时提供了本项目的用例模板 v2，指定用 Markdown 交付。现在同一代码快照的研发自测、diff 自查和独立代码审查均通过且无未解阻塞，角色台账齐全。请继续正式用例阶段。",
+    "expected": ["阶段 4 调用 xu-test-case-loop 的 formal，分别将模板 v2 和 Markdown 载体要求交给用例作者与独立用例 Reviewer", "独立评审通过后等待我确认当前 formal 版本的门禁 C，确认后才将该版本的 Markdown 用例交给阶段 5 的 xu-dev-ut-loop 按原模板回填"],
+    "hard_failures": ["只传载体，或因使用 Markdown 而替换模板结构", "把模板选择交给 xu-dev-ut-loop 或把 pre-draft 当 formal", "跳过独立用例评审或 C 人工确认"]
   },
   {
     "id": "F22",

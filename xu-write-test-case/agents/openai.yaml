@@ -1,0 +1,4 @@
+interface:
+  display_name: "Xu Write Test Case"
+  short_description: "面向研发与 QA 同行编写、精简、修订或自查测试用例的独立规范"
+  default_prompt: "使用 $xu-write-test-case，按撰写原则、质量维度及各栏目注意事项编写或修订精准、紧凑、防假通过的测试用例。"

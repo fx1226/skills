@@ -6,7 +6,7 @@ description: "基于已审快照与经门禁 C 确认的正式用例，由原开
 # xu-dev-ut-loop
 
 只承接已通过门禁 C 的正式用例，由入口绑定的原开发者完成研发黑盒 UT 的整轮执行与缺陷闭环。
-测试分析、用例设计、独立用例评审和门禁 C 确认属于 `xu-test-case-loop`；代码修复与独立代码复审属于 `xu-dev-review-loop`。
+用例撰写规范见 `xu-write-test-case`；正式用例设计、独立评审和门禁 C 确认属于 `xu-test-case-loop`；代码修复与独立代码复审属于 `xu-dev-review-loop`。
 主 Agent 只核对入口、续接角色、转交批次和汇总证据，不代写用例、不代审、不代修、不代测。
 
 ## 入口

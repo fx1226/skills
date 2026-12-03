@@ -15,7 +15,7 @@ function copyRepoSubset(targetDir) {
       fs.copyFileSync(path.join(REPO_ROOT, rootFile), path.join(targetDir, rootFile));
     }
   }
-  for (const extraDir of ["c-coding-standards", "svn-code-review", "xu-code-review", "write_richsun_log", "note-take", "docs"]) {
+  for (const extraDir of ["c-coding-standards", "svn-code-review", "xu-code-review", "xu-write-test-case", "write_richsun_log", "note-take", "docs"]) {
     const sourceDir = path.join(REPO_ROOT, extraDir);
     if (fs.existsSync(sourceDir)) {
       fs.cpSync(sourceDir, path.join(targetDir, extraDir), { recursive: true });
