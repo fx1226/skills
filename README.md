@@ -16,6 +16,8 @@ Private collection of Agent Skills used for software engineering work.
 | [`xu-design-review-loop`](xu-design-review-loop/SKILL.md) | Engineering | Role-isolated technical design and independent read-only review with bounded rework and explicit human approval |
 | [`xu-dev-review-loop`](xu-dev-review-loop/SKILL.md) | Engineering | Role-isolated development, self-testing and diff review, followed by independent code review and bounded incremental re-review |
 | [`xu-write-test-case`](xu-write-test-case/SKILL.md) | Engineering | Standalone guide for writing, revising, and self-checking concise, peer-oriented test cases |
+| [`xu-write-richsun-test-case`](xu-write-richsun-test-case/SKILL.md) | Engineering | Standalone Richsun case writing with the current 12-field template, field-level guidance, and execution-record boundaries |
+| [`xu-write-hillstone-test-case`](xu-write-hillstone-test-case/SKILL.md) | Engineering | Standalone Hillstone case writing with the standard case table, automation assessment, and optional complete UT document structure |
 | [`xu-test-case-loop`](xu-test-case-loop/SKILL.md) | Engineering | FR shift-left pre-drafting, formal case loop, and independent read-only review through Gate C (backed by `xu-write-test-case`) |
 | [`xu-dev-ut-loop`](xu-dev-ut-loop/SKILL.md) | Engineering | Full-round developer black-box UT execution on Gate C confirmed cases, batch defect rework, retest and QA handoff |
 | [`xu-qa-acceptance`](xu-qa-acceptance/SKILL.md) | Engineering | Explicit QA handoff verification, risk-based special checks, QA defect routing and Gate D candidate acceptance evidence |

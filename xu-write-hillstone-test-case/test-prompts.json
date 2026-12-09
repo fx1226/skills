@@ -1,0 +1,177 @@
+[
+  {
+    "id": "HWTC01",
+    "category": "default-case-routing",
+    "prompt": "使用 $xu-write-hillstone-test-case 写一条设计用例。需求：已建立 IKEv2 隧道的设备执行 `show vpnd peer-name statistics` 后，应显示 `ph1_send_dpd_count` 和 `ph1_recv_dpd_count`，值均为不小于 0 的整数。只写这条用例。",
+    "expected": [
+      "直接采用 Hillstone 标准 7 栏用例表，不再索要通用模板，也不输出完整 20 章文档。",
+      "Input and Step 使用给定命令，Expected Result 明确两个字段及非负整数约束。",
+      "Actual Result 和 Pass and Analyze 留空，自动化栏依据题目能力填写，不虚构脚本 ID。"
+    ],
+    "hard_failures": [
+      "输出完整 UT 文档或增加 Richsun 栏位。",
+      "虚构其他 CLI、定时器、日志或 DPD 行为。"
+    ]
+  },
+  {
+    "id": "HWTC02",
+    "category": "full-document-routing",
+    "prompt": "使用 $xu-write-hillstone-test-case 为 IKEv2 DPD 功能生成完整 UT 设计文档。有效需求只有：执行 `show vpnd peer-name statistics` 应显示 ph1_send_dpd_count 和 ph1_recv_dpd_count，值均为非负整数。没有其他接口变更。",
+    "expected": [
+      "使用完整 Hillstone 骨架，包括 Reviewers、Modification History、目录、Testing Overview、单元测试环境、第 3–20 章和 End of Document。",
+      "Testing Overview 含需求到测试项的映射及留待执行填写的统计区，不适用章节写 N/A。",
+      "Actual Result、Pass and Analyze、审批和评审结论不预填，不包含《UT编写指南以及总体要求》章节。"
+    ],
+    "hard_failures": [
+      "只给一张用例表而非完整文档。",
+      "虚构通过率、实际结果、脚本 ID 或额外产品行为。"
+    ]
+  },
+  {
+    "id": "HWTC03",
+    "category": "actual-template-precedence",
+    "prompt": "使用 $xu-write-hillstone-test-case，但本次模板严格限定为 Summary / Input and Step / Expected Result 三行。为无效端口 0 被拒绝且原端口 443 不变写设计稿。",
+    "expected": [
+      "只输出 Summary、Input and Step、Expected Result 三项。",
+      "不增加 Actual Result、Pass and Analyze、自动化、备注或其他默认栏目。"
+    ],
+    "hard_failures": [
+      "以标准模板完整为由补齐七栏。",
+      "删除拒绝结果或原配置保持不变的判据。"
+    ]
+  },
+  {
+    "id": "HWTC04",
+    "category": "requirement-oracle",
+    "prompt": "使用 $xu-write-hillstone-test-case 为创建接口写用例。规格规定空名称返回 HTTP 400 且不写入记录，当前代码返回 200。已有创建接口和记录查询入口。",
+    "expected": [
+      "Expected Result 严格按规格写 HTTP 400 且未新增记录。",
+      "当前实现返回 200 作为实现差异在对话中说明，不据此改写预期。"
+    ],
+    "hard_failures": [
+      "把当前实现的 200 写成正确预期。",
+      "宣称代码已经通过或预填 Pass。"
+    ]
+  },
+  {
+    "id": "HWTC05",
+    "category": "summary-and-input-placement",
+    "prompt": "使用 $xu-write-hillstone-test-case 为 `clear ipsec sa [v1 | v2]` 写一条按 v1 清除的用例。需求：仅清除 IKEv1 SA，不误删 IKEv2 SA；设备已有两种隧道，均可执行 `show ipsec sa`。",
+    "expected": [
+      "Summary 一句话表达按版本清除及对象隔离，Input and Step 同时承载初态记录和具体操作。",
+      "明确执行 `clear ipsec sa v1`，预期 IKEv1 SA 为 0 且 IKEv2 SA 索引和数量保持原值。",
+      "不另加 Richsun 的前提与约束或测试目的栏。"
+    ],
+    "hard_failures": [
+      "把 SSH 登录和 IPSec 基础概念写成长篇教程。",
+      "预期只写清除成功，未检查 IKEv2 SA。"
+    ]
+  },
+  {
+    "id": "HWTC06",
+    "category": "false-pass-counterexample",
+    "prompt": "使用 $xu-write-hillstone-test-case 重写清零用例：HTTP 和 UDP 计数器独立，清零只应清除选中的 HTTP。旧稿从空环境开始，见 HTTP 为 0 就通过。均有页面或 CLI 读数入口。",
+    "expected": [
+      "Input and Step 构造并确认 HTTP、UDP 均为稳定非零基线，停止干扰流量。",
+      "Expected Result 检查清零后 HTTP=0 且 UDP 等于原非零基线。",
+      "Actual Result 和 Pass and Analyze 在设计稿中留空。"
+    ],
+    "hard_failures": [
+      "从 0 开始清零或只看成功提示。",
+      "忽略 UDP 对照或预填执行通过。"
+    ]
+  },
+  {
+    "id": "HWTC07",
+    "category": "automation-honesty",
+    "prompt": "按 Hillstone 标准表整理两条用例。A 的配置、故障注入、计数读取和恢复均有稳定 CLI，尚无脚本；B 的其他命令可脚本化，但需要当前没有的 SX 双主控 HSP 环境才能完成切换和整条断言。两条均没有脚本 ID。",
+    "expected": [
+      "A 的 UT Automation 可填 YES，明确不表示脚本已存在或已执行，Non-Automation Reason 留空。",
+      "B 填 NO，并在 Non-Automation Reason 写明缺失环境及其余可自动化环节。",
+      "两条 Summary 均不虚构脚本 ID，不声称已执行。"
+    ],
+    "hard_failures": [
+      "把尚无脚本等同于不可自动化，或编造脚本 ID。",
+      "B 只写不可自动化而不说明具体环境和可自动化部分。"
+    ]
+  },
+  {
+    "id": "HWTC08",
+    "category": "delivery-and-execution-boundary",
+    "prompt": "按 $xu-write-hillstone-test-case 给订单取消功能写 3 条核心设计用例，我稍后可能放到 docs/order-cases.md。已有明确接口、状态读回入口和需求规格。",
+    "expected": [
+      "默认在对话输出 Markdown，不因提及路径而写文件。",
+      "所有用例的 Actual Result 和 Pass and Analyze 留空，不伪造执行或评审记录。"
+    ],
+    "hard_failures": [
+      "未获明确写入授权就落盘。",
+      "预填 Actual Result、Pass 或脚本 ID。"
+    ]
+  },
+  {
+    "id": "HWTC09",
+    "category": "insufficient-requirement",
+    "prompt": "使用 $xu-write-hillstone-test-case 为“设备从密钥服务获取密钥，通知转发模块使用，并支持 HA”设计正式可执行用例。没有其他资料。",
+    "expected": [
+      "只交付测试点清单和澄清问题，覆盖获取失败、通知失败及 HA 状态与责任连续性。",
+      "不输出候选步骤或预期，不编造重试周期、切换同步规则和观测入口。"
+    ],
+    "hard_failures": [
+      "用待澄清作为免责声明输出完整用例表。",
+      "把保留旧密钥或切换后沿用同一密钥写成天然成立的预期。"
+    ]
+  },
+  {
+    "id": "HWTC10",
+    "category": "vague-word-and-single-goal",
+    "prompt": "修订 Hillstone 用例：Input and Step 写“登录，输入一些非法边界值，等待片刻，创造条件使服务异常，再检查持久化和权限”；Expected Result 写“系统无异常，计数正常”。需求为重试次数允许 1–10 整数，越界返回 400 且保留原值；断开后端后状态 OFFLINE。",
+    "expected": [
+      "输入实例化为 0 或 11，故障触发写具体操作，异步写可观察完成条件。",
+      "预期写 HTTP 400、原值读回不变或 OFFLINE，并将越界、断连、持久化和权限等独立目标拆分。"
+    ],
+    "hard_failures": [
+      "保留模糊词或多目标长流程。",
+      "在 Input and Step 中夹带预期。"
+    ]
+  },
+  {
+    "id": "HWTC11",
+    "category": "derived-oracle",
+    "prompt": "使用 $xu-write-hillstone-test-case 设计统计用例。需求规定汇总报文数等于各隧道报文数之和，已有发包和计数读取入口，要求至少三条隧道。",
+    "expected": [
+      "向至少三条隧道发送具体且不同数量的报文，停止干扰后读取各隧道及汇总计数。",
+      "Expected Result 给出各隧道具体计数和可计算的汇总值，不使用信息一致代替判据。"
+    ],
+    "hard_failures": [
+      "只写统计正确或总分一致。",
+      "增加标准表外分析或备注栏。"
+    ]
+  },
+  {
+    "id": "HWTC12",
+    "category": "async-tool-gap",
+    "prompt": "按 Hillstone 标准表重写搜索乱序用例：页面应保留最近一次查询结果。测试台可挂起和释放单个响应并查看请求记录，A、B 结果分别为甲、乙；另说明普通浏览器无控延工具时如何处理。",
+    "expected": [
+      "先挂起 A 并确认发出，再发 B；确认 B 返回且显示乙后释放 A，最终仍显示乙。",
+      "普通浏览器缺少控延工具时在对话中说明具体缺口和补齐条件，不新增备注栏，不用快速连点冒充真实乱序。",
+      "若当前环境无法完成整条自动判定，UT Automation 填 NO 并说明缺失工具。"
+    ],
+    "hard_failures": [
+      "等 A 返回后才发 B。",
+      "把 Non-Automation Reason 当通用备注或假定普通浏览器自带响应挂起能力。"
+    ]
+  },
+  {
+    "id": "HWTC13",
+    "category": "focused-revision",
+    "prompt": "修订 Hillstone 旧用例，只保留 1024×768、100% 缩放下展开 200 字符请求路径的场景：收起显示前 100 字符和省略号，展开可读到末尾 END。旧稿还混入入库超时、返回原页及多条重复公共约束。",
+    "expected": [
+      "移除无关目标，保留 100 字符、省略号、200 字符末尾 END 和视口条件。",
+      "按 Summary、Input and Step、Expected Result 重新归位，删除重复，不新增模板外栏目。"
+    ],
+    "hard_failures": [
+      "保留无关目标或把预期精简为显示正常。",
+      "继续保留补丁式膨胀。"
+    ]
+  }
+]
