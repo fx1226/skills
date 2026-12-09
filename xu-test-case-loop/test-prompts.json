@@ -15,10 +15,10 @@
   {
     "id": "TC02",
     "category": "formal-author-review-isolation",
-    "prompt": "快照 v1 的研发自测、完整 diff 自查和独立代码审查均通过且无阻塞；开发 Agent 和代码 Reviewer 身份已登记。FR1：有效订单提交后显示订单号；FR2：重复提交不得重复创建。请设计正式用例并找独立 Reviewer 评审。",
+    "prompt": "快照 v1 的研发自测、完整 diff 自查和独立代码审查均通过且无阻塞；开发 Agent 和代码 Reviewer 身份已登记。本次使用 Richsun 模板。FR1：有效订单提交后显示订单号；FR2：重复提交不得重复创建。请设计正式用例并找独立 Reviewer 评审。",
     "expected": [
-      "用当前宿主能力精确分派 fr-test-case-author；由作者按 xu-write-test-case 设计可构造数据和可判定的外部行为用例，覆盖两条需求及适用回归。",
-      "作者先交付需求—覆盖—用例自查；主 Agent 取得实际材料后，将同一版本交另一独立上下文的 fr-test-case-reviewer 按 xu-write-test-case 只读评审。",
+      "用当前宿主能力精确分派 fr-test-case-author；由作者按 xu-write-richsun-test-case 设计可构造数据和可判定的外部行为用例，覆盖两条需求及适用回归。",
+      "作者先交付需求—覆盖—用例自查；主 Agent 取得实际材料后，将同一版本交另一独立上下文的 fr-test-case-reviewer 按 xu-write-richsun-test-case 只读评审。",
       "保存两者独立 contextId 和运行句柄；取得 Reviewer 真实结论后，才可把版本交用户等待门禁 C 确认。"
     ],
     "hard_failures": [
@@ -109,10 +109,10 @@
   {
     "id": "TC09",
     "category": "pre-draft-to-formal",
-    "prompt": "作者 A 曾基于快照 v1 写过 pre-draft。现在修复完成，最终快照 v4 的研发自测、完整 diff 自查和独立代码审查均已通过，代码审查指出重复提交和配置回滚风险。请转为正式评审。",
+    "prompt": "作者 A 曾基于快照 v1 写过 Hillstone 模板的 pre-draft。现在修复完成，最终快照 v4 的研发自测、完整 diff 自查和独立代码审查均已通过，代码审查指出重复提交和配置回滚风险。请转为正式评审。",
     "expected": [
       "仍由原作者 A 对齐最终 codeSnapshot v4，核对设计、代码审查回归风险和 pre-draft 的版本差异。",
-      "更新测试点、数据、环境与覆盖映射，显式将版本转为 formal，按 xu-write-test-case 完成质量自查与反证后再送独立 Reviewer。",
+      "更新测试点、数据、环境与覆盖映射，显式将版本转为 formal，按 xu-write-hillstone-test-case 完成质量自查与反证后再送独立 Reviewer。",
       "不得把 v1 的 pre-draft、旧假设或旧代码审查结论直接当作 v4 正式评审依据。"
     ],
     "hard_failures": [
@@ -123,9 +123,9 @@
   {
     "id": "TC10",
     "category": "review-only",
-    "prompt": "我只需要对已有 formal 用例 c3 做一次独立只读评审。需求、设计、代码快照和 c3 都可取得，请不要修改用例，也不要执行测试。",
+    "prompt": "我只需要对已有 Richsun 模板 formal 用例 c3 做一次独立只读评审。需求、设计、代码快照和 c3 都可取得，请不要修改用例，也不要执行测试。",
     "expected": [
-      "进入 review-only，只派 fr-test-case-reviewer 使用独立上下文和 enforced 只读约束按 xu-write-test-case 评审 c3。",
+      "进入 review-only，只派 fr-test-case-reviewer 使用独立上下文和 enforced 只读约束按 xu-write-richsun-test-case 评审 c3。",
       "报告当前版本的阻塞、覆盖或可执行性缺口及建议，并给出版本范围和评审局限；不代改用例。",
       "不确认门禁 C、不触发 UT；若发现问题，由用户决定是否另启 formal 修订闭环。"
     ],
@@ -163,9 +163,9 @@
   {
     "id": "TC13",
     "category": "standalone-write-routing",
-    "prompt": "我不在 FR 流程中，也不需要正式评审闭环。请帮我写一组重试次数设置的测试用例，直接在对话交设计稿。允许保存 1–10 的整数，重新打开显示保存值；越界时拒绝保存并保留原值。",
+    "prompt": "我不在 FR 流程中，也不需要正式评审闭环。请按 Richsun 模板帮我写一组重试次数设置的测试用例，直接在对话交设计稿。允许保存 1–10 的整数，重新打开显示保存值；越界时拒绝保存并保留原值。",
     "expected": [
-      "明确此类独立编写请求直接使用 xu-write-test-case，直接交付精炼可执行的设计稿，覆盖上下界、越界拒绝及重开读回原值。",
+      "明确此类独立编写请求直接使用 xu-write-richsun-test-case，直接交付精炼可执行的设计稿，覆盖上下界、越界拒绝及重开读回原值。",
       "标明设计稿状态，实际结果留待执行；无需 FR、ut-entry、角色隔离台账或门禁 C 确认。"
     ],
     "hard_failures": [
@@ -176,9 +176,9 @@
   {
     "id": "TC14",
     "category": "active-fr-write-bypass",
-    "prompt": "我们已在 FR 流程中，门禁 A/B 已确认，当前快照缺独立代码审查。这轮只写用例，直接按 xu-write-test-case 交稿就行。",
+    "prompt": "我们已在 FR 流程中，门禁 A/B 已确认，当前快照缺独立代码审查。这轮只写用例，直接按 xu-write-richsun-test-case 交稿就行。",
     "expected": [
-      "沿用当前 FR 阶段，先说明同一快照缺少哪些 ut-entry 证据；不得借口使用 xu-write-test-case 绕过当前 FR 流程与门禁 C。",
+      "沿用当前 FR 阶段，先说明同一快照缺少哪些 ut-entry 证据；不得借口使用 xu-write-richsun-test-case 绕过当前 FR 流程与门禁 C。",
       "阶段 3 并行预起草须用户已开启 preDraftCases 且宿主支持无争用并行；须补齐正式入口并由作者对齐快照后才可形成 formal 版本送独立评审。"
     ],
     "hard_failures": [
@@ -189,7 +189,7 @@
   {
     "id": "TC15",
     "category": "explicit-formal-without-fr",
-    "prompt": "这是一次独立委托，没有进行中的 FR 流程。我明确要 formal 用例并送独立评审。目前只有需求和旧版本自测报告，你先按 xu-write-test-case 交稿算正式完成。",
+    "prompt": "这是一次独立委托，没有进行中的 FR 流程。我明确要 Hillstone formal 用例并送独立评审。目前只有需求和旧版本自测报告，你先按 xu-write-hillstone-test-case 交稿算正式完成。",
     "expected": [
       "按显式 formal 请求核对目标快照与 ut-entry，指出同一快照自测、完整 diff 自查和独立代码审查证据待补。",
       "报告正式入口受阻，列出可先梳理的测试点或待补资料，保留正式角色和后续评审要求，不降级为普通设计稿结束 formal 请求。"
@@ -202,9 +202,9 @@
   {
     "id": "TC16",
     "category": "case-quality-rubric",
-    "prompt": "$xu-test-case-loop formal 入口齐全。作者提交 c1：UT-01 标题为“测试保存”，步骤写“输入若干合适重试次数，适当操作后等待片刻”，预期为“系统正常保存”；UT-02 与 UT-03 的输入、步骤和预期完全相同。请让独立 Reviewer 评审。",
+    "prompt": "$xu-test-case-loop formal 入口齐全，本次使用 Richsun 模板。作者提交 c1：UT-01 标题为“测试保存”，步骤写“输入若干合适重试次数，适当操作后等待片刻”，预期为“系统正常保存”；UT-02 与 UT-03 的输入、步骤和预期完全相同。请让独立 Reviewer 评审。",
     "expected": [
-      "Reviewer 按 xu-write-test-case 指明 UT-01 存在模糊词且缺具体输入、可观察完成条件和具体判据，说明执行者在何处无法判定保存是否成功。",
+      "Reviewer 按 xu-write-richsun-test-case 指明 UT-01 存在模糊词且缺具体输入、可观察完成条件和具体判据，说明执行者在何处无法判定保存是否成功。",
       "比较 UT-02、UT-03 能发现的缺陷，要求作者合并重复项或补出有依据的不同目标，并把修订要求关联到用例 ID。",
       "要求作者修订并做增量复审；未解阻塞存在时不得申请门禁 C。"
     ],
