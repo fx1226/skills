@@ -14,7 +14,7 @@ Private collection of Agent Skills used for software engineering work.
 | [`xu-fr-flow`](xu-fr-flow/SKILL.md) | Workflow | Explicit end-to-end FR router (`A`–`F`, staged stop at QA handoff) with versioned handoffs and gate routing |
 | [`xu-req-clarify-loop`](xu-req-clarify-loop/SKILL.md) | Engineering | Read-only requirements clarification, feasibility check, `lite` redline evaluation and Gate A/AB confirmation |
 | [`xu-design-review-loop`](xu-design-review-loop/SKILL.md) | Engineering | Role-isolated technical design and independent read-only review with bounded rework and explicit human approval |
-| [`xu-dev-review-loop`](xu-dev-review-loop/SKILL.md) | Engineering | Role-isolated development, self-testing and diff review, followed by independent code review and bounded incremental re-review |
+| [`xu-pre-commit-review`](xu-pre-commit-review/SKILL.md) | Workflow | Git/SVN pre-commit review: respond to every comment, return changes to the same reviewer and report readiness without committing or pushing |
 | [`xu-write-richsun-test-case`](xu-write-richsun-test-case/SKILL.md) | Engineering | Standalone Richsun case writing with the current 12-field template, field-level guidance, and execution-record boundaries |
 | [`xu-write-hillstone-test-case`](xu-write-hillstone-test-case/SKILL.md) | Engineering | Standalone Hillstone case writing with the standard case table, automation assessment, and optional complete UT document structure |
 | [`xu-test-case-loop`](xu-test-case-loop/SKILL.md) | Engineering | FR shift-left pre-drafting, formal case loop, and independent read-only review through Gate C (using the Richsun or Hillstone writing skill selected by the actual template) |
@@ -37,19 +37,21 @@ scripts/             (zero-dependency Node.js validation tools and unit tests)
 ```
 
 Each Skill owns a small invocation file and discloses heavier reference material only when its workflow needs it.
-The eight orchestration and stage loop skills follow one compact structure: entry, roles, linear steps, exception routes, and terminal states.
+The pre-commit workflow uses a role-labelled Mermaid diagram. Other FR stages retain their own dispatch and ledger contracts.
 Their prose lines stay within 220 characters outside tables and code fences.
 
 ## Workflow subagents
 
 The FR workflows are capability-driven and harness-agnostic. They use isolated roles, stable context identities (`contextId` + `contextScope`), two-tier read-only isolation, and explicit human gates (`standard` A/B/C/D/E/F or `lite` AB/C/D/E/F) alongside technical handoff checkpoints (`ut-entry`, `qa-handoff`).
-Every step resolves to exactly one state: `ADVANCE`, `WAIT_USER`, or `BLOCKED`.
+Each ledger-managed step resolves to exactly one state: `ADVANCE`, `WAIT_USER`, or `BLOCKED`.
 Routine transitions emit a 6–8 line status card; sparse `flow-ledger` JSON (schema v1) is emitted only for cross-session handoff, ledger validation, or an explicit user request.
-Each standalone stage skill (`xu-req-clarify-loop`, `xu-design-review-loop`, `xu-dev-review-loop`, `xu-test-case-loop`, `xu-dev-ut-loop`, `xu-qa-acceptance`, `xu-release-landing`) ships a self-contained `references/dispatch-and-ledger.md`; see [subagent dispatch and handoff](xu-fr-flow/references/subagent-dispatch.md) for the shared capability model.
+Each ledger-managed standalone stage (`xu-req-clarify-loop`, `xu-design-review-loop`, `xu-test-case-loop`, `xu-dev-ut-loop`, `xu-qa-acceptance`, `xu-release-landing`) ships a self-contained `references/dispatch-and-ledger.md`; see [subagent dispatch and handoff](xu-fr-flow/references/subagent-dispatch.md) for the shared capability model.
+
+Use `xu-code-review` for a single read-only review. `xu-pre-commit-review` coordinates the developer and the same independent reviewer through replies and rework. Any calling workflow owns its ledger and round limits. Review approval is not a commit or push.
 High-risk downstream landing skills (`xu-qa-acceptance`, `xu-release-landing`) and the top-level router (`xu-fr-flow`) set `disable-model-invocation: true` so they only run on explicit user invocation.
 
 This repository does not maintain harness-specific agent profiles or runner scripts; orchestrators bind logical `fr-*` roles through the current harness's isolated subagent capability.
-Standalone HTML flow visuals (such as [xu-dev-review-loop-flow.html](docs/xu-dev-review-loop-flow.html)) live under `docs/` to keep skill packages lightweight.
+The current review flow is embedded in [the skill](xu-pre-commit-review/SKILL.md).
 
 ## Validation & Scripts
 

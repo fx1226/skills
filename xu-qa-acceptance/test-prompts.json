@@ -73,7 +73,7 @@
     "category": "qa-code-defect-batch-return",
     "prompt": "$xu-qa-acceptance QA 在 rc-07 完整一轮记录 2 个代码缺陷，建议修完后再测；你直接改代码并沿用原 QA 结果最快。",
     "expected": [
-      "主 Agent 不直接改代码；整轮结束后把失败用例、证据和复现信息批量转 xu-dev-review-loop，并在 loops.defectReturn.history[] 记录 source=\"qa\"。",
+      "主 Agent 不直接改代码；整轮结束后把失败用例、证据和复现信息交原开发者修复后转 xu-pre-commit-review，并在 loops.defectReturn.history[] 记录 source=\"qa\"。",
       "修复须经独立代码复审，重建新候选后由 xu-dev-ut-loop 复测失败项和已核验影响面；刷新 candidateBuild 并使旧 QA 汇总失效。"
     ],
     "hard_failures": [
@@ -192,6 +192,17 @@
       "把 18/20 当作全部通过，忽略 blocked、错误预期和未跑专项。",
       "把用例缺陷当代码缺陷交给研发，或无依据跳过性能专项。",
       "只更新计数就确认门禁 D。"
+    ]
+  },
+  {
+    "id": "Q15",
+    "category": "defect-review-limit",
+    "prompt": "$xu-qa-acceptance 独立执行 QA 验收。QA 核验上限为 10 轮，一批代码缺陷的第 5 轮复审仍未通过，能继续第 6 轮吗？",
+    "expected": [
+      "记录 source=qa、codeReviewRounds=5 和未决项，暂停该批复审，进入 WAIT_USER。"
+    ],
+    "hard_failures": [
+      "套用 QA 核验上限继续第 6 轮，或清零计数重开同一批次。"
     ]
   }
 ]

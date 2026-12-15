@@ -181,7 +181,7 @@ test("参考文档中的最小充分 JSON 样例通过对应门禁", () => {
     ["xu-fr-flow/references/requirements-and-stages.md", "A", false],
     ["xu-req-clarify-loop/references/dispatch-and-ledger.md", "A", true, false],
     ["xu-design-review-loop/references/dispatch-and-ledger.md", "B", true, false],
-    ["xu-dev-review-loop/references/dispatch-and-ledger.md", "ut-entry", true],
+    ["xu-dev-ut-loop/references/dispatch-and-ledger.md", "ut-entry", true],
     ["xu-test-case-loop/references/dispatch-and-ledger.md", "C", true, false],
     ["xu-dev-ut-loop/references/dispatch-and-ledger.md", "qa-handoff", true],
     ["xu-qa-acceptance/references/dispatch-and-ledger.md", "D", true, false],

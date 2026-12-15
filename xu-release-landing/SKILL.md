@@ -67,7 +67,8 @@ disable-model-invocation: true
 3. 发布前须确认 `rollbackReady: true`，并核对制品哈希、配置/迁移、监控告警和回退预案；
    取得显式发布授权后，才可推进小批量、灰度或试点观察。
 4. 灰度指标异常立即触发止损/暂停/回退（`rollbackTriggered: true`），保留现场证据，禁止宣称发布通过；
-   并把缺陷路由回 `xu-dev-review-loop`（`source: "release"`）。
+   缺陷交原开发者按授权批量修复、自验，再通过 `xu-pre-commit-review` 交原审查者复审。
+   本流程在 `loops.defectReturn.history[]` 记录 `source: "release"` 和实际复审轮次 `codeReviewRounds`。每批最多 5 轮，达到上限仍未通过时暂停，进入 `WAIT_USER`。
 5. 灰度达标由发布负责人确认门禁 F。合入主线 ≠ 发布成功，部署完成 ≠ 业务验收通过；
    仅当 `releaseAccepted === true` 且产品负责人确认 `businessAccepted === true` 后，才可记 `closed: true` 关闭 FR。
    `businessAccepted === true` 或 `closed === true` 均须记录产品验收证据、signatory 与 decision；
@@ -94,7 +95,7 @@ disable-model-invocation: true
 | 缺维护者显式合入授权，或授权未覆盖目标分支 | 不执行合入或推送，只询问当前所需授权 | `WAIT_USER` |
 | 合入后主线 CI/集成失败，或结果不对应 `mergedRevision` | 保留失败证据；修复须回开发闭环重新验证，回退须单独授权 | `BLOCKED`，修复后重走阶段 E |
 | 制品、配置/迁移、监控或回退预案证据缺失 | 禁止发布，列出缺失项，补齐后重做前置检查 | `BLOCKED` |
-| 灰度指标越界、告警触发或业务异常 | 立即触发止损/暂停/回退，记 `rollbackTriggered: true`，保留现场 | `BLOCKED`，缺陷回流 `xu-dev-review-loop`（`source: "release"`） |
+| 灰度指标越界、告警触发或业务异常 | 立即触发止损/暂停/回退，记 `rollbackTriggered: true`，保留现场 | `BLOCKED`，交原开发者修复后再送审（`source: "release"`） |
 | 部署完成但产品未验收，或验收证据不足 | 不记 `closed`，不宣称业务通过 | `WAIT_USER` |
 | 审计只读失败或前后指纹漂移 | 作废审计结论，报告缺口 | `BLOCKED` |
 | 轮次达上限、连续两轮阻塞未减，或单轮超时 | 汇总版本、轮次、已做检查、阻塞与缺口 | `WAIT_USER` |

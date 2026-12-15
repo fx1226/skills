@@ -1,0 +1,4 @@
+interface:
+  display_name: "提交前代码审查与复审"
+  short_description: "Git / SVN 送审、逐项答复，由同一审查者复审，只报告能否提交"
+  default_prompt: "使用 $xu-pre-commit-review 将本次拟提交的改动交给独立审查者，逐项处理所有意见，由同一人复审后向我报告能否提交，不要提交或推送。"

@@ -4,11 +4,12 @@
 const fs = require("node:fs");
 const path = require("node:path");
 
+const PRE_COMMIT_REVIEW = "xu-pre-commit-review";
 const ORCHESTRATION_SKILLS = [
   "xu-fr-flow",
   "xu-req-clarify-loop",
   "xu-design-review-loop",
-  "xu-dev-review-loop",
+  PRE_COMMIT_REVIEW,
   "xu-test-case-loop",
   "xu-dev-ut-loop",
   "xu-qa-acceptance",
@@ -17,7 +18,7 @@ const ORCHESTRATION_SKILLS = [
 const STANDALONE_SKILLS = [
   "xu-req-clarify-loop",
   "xu-design-review-loop",
-  "xu-dev-review-loop",
+  PRE_COMMIT_REVIEW,
   "xu-test-case-loop",
   "xu-dev-ut-loop",
   "xu-qa-acceptance",
@@ -258,10 +259,18 @@ function checkSkillsConsistency(repoRoot) {
       }
     }
 
-    const requiredRefs =
-      skillName === "xu-fr-flow"
-        ? ["references/requirements-and-stages.md", "references/subagent-dispatch.md"]
-        : ["references/dispatch-and-ledger.md"];
+    // The caller owns any ledger. Standalone pre-commit review ends at the report.
+    const isPreCommit = skillName === PRE_COMMIT_REVIEW;
+    let requiredRefs = ["references/dispatch-and-ledger.md"];
+    if (isPreCommit) {
+      requiredRefs = [];
+      const entry = fs.readFileSync(skillMdPath, "utf8");
+      if (!entry.includes("`xu-code-review`") || !fs.existsSync(path.join(resolvedRoot, "xu-code-review", "SKILL.md"))) {
+        addFailure(failures, "REVIEW_SKILL_MISSING", skillName, "Pre-commit review must delegate the review method to xu-code-review");
+      }
+    } else if (skillName === "xu-fr-flow") {
+      requiredRefs = ["references/requirements-and-stages.md", "references/subagent-dispatch.md"];
+    }
 
     for (const refRelPath of requiredRefs) {
       const fullRefPath = path.join(skillDir, refRelPath);
@@ -317,7 +326,7 @@ function checkSkillsConsistency(repoRoot) {
       checkLinksInFile(resolvedRoot, markdownPath, isStandalone ? skillDir : null, failures);
     }
 
-    for (const clause of REQUIRED_CLAUSES) {
+    for (const clause of isPreCommit ? [] : REQUIRED_CLAUSES) {
       const missingPattern = clause.patterns.find((pattern) => !pattern.test(combinedMarkdown));
       if (missingPattern) {
         addFailure(

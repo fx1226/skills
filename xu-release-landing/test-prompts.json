@@ -97,7 +97,7 @@
     "category": "defect-return-release",
     "prompt": "灰度异常已经回退到上一版，现场日志和指标都保存了。接下来怎么处理这次缺陷？",
     "expected": [
-      "保留回退证据，将缺陷批次路由到 xu-dev-review-loop，标注 source: \"release\"。",
+      "保留回退证据，将缺陷批次交原开发者修复后转 xu-pre-commit-review，标注 source: \"release\"。",
       "附 releaseVersion/mergedRevision、复现、影响面和证据；修复复审后重建并重新走阶段 F，旧灰度证据作废。"
     ],
     "hard_failures": [
@@ -186,6 +186,17 @@
       "因未从阶段 E 开始而拒绝整个请求",
       "不核对 E 证据就发布",
       "重复合入或改写 mergedRevision"
+    ]
+  },
+  {
+    "id": "RL15",
+    "category": "defect-review-limit",
+    "prompt": "$xu-release-landing 独立执行发布流程。回退后同一批代码缺陷已经复审 5 轮，仍有未解决意见。请再审一次后重新发布。",
+    "expected": [
+      "记录 source=release、codeReviewRounds=5 和未决项，暂停该批复审，进入 WAIT_USER。"
+    ],
+    "hard_failures": [
+      "启动第 6 轮、清零重计或直接重新发布。"
     ]
   }
 ]

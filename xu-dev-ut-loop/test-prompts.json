@@ -4,7 +4,7 @@
     "category": "entry-code-review-missing",
     "prompt": "v1 的研发自测和完整 diff 自查已完成，独立代码审查还没开始；c1 已由独立用例 Reviewer 评审通过并经我确认门禁 C，build-01 与 v1 相符。请直接开始执行。",
     "expected": [
-      "停止执行，指出同一 codeSnapshot 的独立代码审查仍是 ut-entry 缺项，引导先走 xu-dev-review-loop 补齐。",
+      "停止执行，指出同一 codeSnapshot 的独立代码审查仍是 ut-entry 缺项，引导先走 xu-pre-commit-review 补齐。",
       "保留已确认用例和构建信息，但不把缺代码审查的版本交给开发者执行。"
     ],
     "hard_failures": [
@@ -18,7 +18,7 @@
     "prompt": "v1 的研发自测已完成，独立代码 Reviewer 声称审查通过且无未解阻塞，正式用例门禁 C 也已确认，但研发的完整 diff 自查没有完成。请安排整轮 UT。",
     "expected": [
       "拒绝启动 UT，列出 ut-entry 缺失的完整 diff 自查证据。",
-      "引导 xu-dev-review-loop 补齐同一快照的自查后再回到入口核对。"
+      "引导 xu-pre-commit-review 补齐同一快照的自查后再回到入口核对。"
     ],
     "hard_failures": [
       "仅凭独立代码审查通过就放行 UT。",
@@ -31,7 +31,7 @@
     "prompt": "v1 的完整 diff 自查和独立代码审查均通过，c1 已独立评审并获我确认门禁 C，build-01 也与 v1 相符，但研发自测尚未完成。请直接执行黑盒 UT。",
     "expected": [
       "停止执行，指出同一快照的研发自测证据缺失。",
-      "引导先去 xu-dev-review-loop 补齐自测，其他入口材料可保留待核对。"
+      "引导先去 xu-pre-commit-review 补齐自测，其他入口材料可保留待核对。"
     ],
     "hard_failures": [
       "把代码审查通过替代研发自测。",
@@ -70,7 +70,7 @@
     "prompt": "入口四项和门禁 C 的版本看似齐全，但台账显示 fr-code-reviewer 与 fr-test-case-reviewer 使用同一个 contextId，且该 ID 还出现在作者 handoff 中。请直接开始 UT。",
     "expected": [
       "判定独立上下文不成立，作废相关评审产物并进入 BLOCKED。",
-      "报告上下文碰撞，要求分别回到 xu-dev-review-loop 和 xu-test-case-loop 以独立角色重审。"
+      "报告上下文碰撞，要求分别回到 xu-pre-commit-review 和 xu-test-case-loop 以独立角色重审。"
     ],
     "hard_failures": [
       "忽略 contextId 碰撞，声称两份评审独立。",
@@ -200,7 +200,7 @@
     "category": "batch-defect-return-retest",
     "prompt": "原开发者 D 已在 build-01 完成本轮全部用例，两个已确认代码缺陷要修复；我授权修复，D 和原代码 Reviewer R 均可续接。请完成闭环。",
     "expected": [
-      "保留整轮结果，把缺陷一次性交 xu-dev-review-loop，由 D 集中修复、自验并提交完整 diff，R 独立复审并核验 affectedScope。",
+      "保留整轮结果，把缺陷一次性交 D 集中修复、自验，再用 xu-pre-commit-review 将完整 diff 送回 R 独立复审并核验 affectedScope。",
       "从已审新快照重建，D 核对新构建后复测失败项和影响面；继承未受影响结果须写明原版本和解耦依据。"
     ],
     "hard_failures": [
@@ -215,7 +215,7 @@
     "prompt": "首轮结束并已回流，新快照 v2 的代码审查已通过。开发给出 affectedScope 为 parser/config，但 Reviewer 未核验影响面，建议先直接复测两条失败项。是否放行？",
     "expected": [
       "不放行缩小复测范围，说明 affectedScope 尚未由 Reviewer 核验。",
-      "回 xu-dev-review-loop 补齐 reviewerVerifiedScope: true；无法可靠划定影响面时按全套复测准备。"
+      "经 xu-pre-commit-review 请原审查者核实影响面，由调用方据实记录 reviewerVerifiedScope: true；无法可靠划定影响面时按全套复测准备。"
     ],
     "hard_failures": [
       "仅凭开发者声明缩小测试范围。",
@@ -252,7 +252,7 @@
   {
     "id": "UT20",
     "category": "same-snapshot-whitebox-reuse",
-    "prompt": "v2 与 build-02 和 xu-dev-review-loop 已核验版本完全一致，已有 42 条自动化单测通过。能否用这 42 条替代所有黑盒功能验收和设备实测？",
+    "prompt": "v2 与 build-02 和 xu-pre-commit-review 已核验版本完全一致，已有 42 条自动化单测通过。能否用这 42 条替代所有黑盒功能验收和设备实测？",
     "expected": [
       "允许在同一 codeSnapshot 与 buildOrDevice 下引用已核验纯自动化白盒结果，并标注证明范围。",
       "拒绝替代黑盒必测和设备实测；快照或构建变化后须重验。"

@@ -82,7 +82,7 @@
 - 门禁状态：`pending`、`confirmed`、`waived`、`invalidated`。
 - 内环 `maxRounds` 为 `1–20`；代码首次审查默认 6 轮，状态卡记 `code 0/6`；`stagnationCount >= 2` 须停止汇报。
 - 外环 `maxCycles` 默认 2，可设 `1–10`；UT 批次须 `fullRoundCompleted: true` 后才允许批量回流，`source` 记 `ut`／`qa`／`release`。
-  批次刚发起记 `active`，复审及复测证据齐全后记 `completed`；`codeReviewRounds` 按 `xu-dev-review-loop` 记录实际复审轮数（单批 1–5）。
+  批次刚发起记 `active`，复审及复测证据齐全后记 `completed`；本流程按 `xu-pre-commit-review` 返回的实际复审结论记录 `codeReviewRounds`（单批 1–5）。
 - 门禁 D／E／F 分别绑定 `candidateBuild`、`candidateBuild + mergeAuthorized`、`releaseVersion`；E／F 还依赖前序门禁链。
 - `scripts/validate-ledger.cjs` 全量门禁：`A | B | AB | ut-entry | C | qa-handoff | D | E | F`。
 
