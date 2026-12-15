@@ -15,7 +15,7 @@
 活跃角色：fr-developer
 只读约束：Reviewer 待分派
 门禁：A、B 已确认；C、D、E、F 未触达
-轮次／回流：code 0/6；defectReturn 0/2
+轮次／回流：code 0/5；defectReturn 0/2
 阻塞／待确认：无
 ```
 
@@ -80,7 +80,7 @@
   重新验收须完整新决定。decision 是结构化一致性校验，不是密码学签名，证据仍须可外部核对。
 - 只读角色为 `enforced` 或 `verified-zero-write`，非只读角色为 `na`；降级须记录批准与一致的前后指纹。
 - 门禁状态：`pending`、`confirmed`、`waived`、`invalidated`。
-- 内环 `maxRounds` 为 `1–20`；代码首次审查默认 6 轮，状态卡记 `code 0/6`；`stagnationCount >= 2` 须停止汇报。
+- 代码审查 `loops.code.maxRounds` 默认 5，只可调低。首审和复审按正式结论累计，状态卡记 `code 0/5`。其他内环 `maxRounds` 为 `1–20`；`stagnationCount >= 2` 须停止汇报。
 - 外环 `maxCycles` 默认 2，可设 `1–10`；UT 批次须 `fullRoundCompleted: true` 后才允许批量回流，`source` 记 `ut`／`qa`／`release`。
   批次刚发起记 `active`，复审及复测证据齐全后记 `completed`；本流程按 `xu-pre-commit-review` 返回的实际复审结论记录 `codeReviewRounds`（单批 1–5）。
 - 门禁 D／E／F 分别绑定 `candidateBuild`、`candidateBuild + mergeAuthorized`、`releaseVersion`；E／F 还依赖前序门禁链。

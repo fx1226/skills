@@ -132,7 +132,7 @@
   "loops": {
     "code": {
       "validRounds": 1,
-      "maxRounds": 6,
+      "maxRounds": 5,
       "stagnationCount": 0,
       "openBlockers": []
     },

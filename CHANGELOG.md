@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Rename `xu-dev-review-loop` to `xu-pre-commit-review`. Every comment needs a fix or a reasoned reply, confirmed by the same reviewer. Re-review scope follows impact; the workflow reports readiness to the user and never commits or pushes.
+- Rename `xu-dev-review-loop` to `xu-pre-commit-review`. The same reviewer reports all findings with locations together each round and confirms every fix or reasoned reply. Initial review and re-reviews share a five-round ceiling. Re-review scope follows impact; the workflow reports readiness to the user and never commits or pushes.
 
 - Retire the generic `xu-write-test-case` after transferring its reusable test-point analysis, risk-based coverage, parameterization, command fidelity, derived oracles, false-pass checks, and execution-record boundaries into `xu-write-richsun-test-case` and `xu-write-hillstone-test-case`; preserve each company's template and delivery-level boundaries, and route the FR test-case and developer-UT workflows to the appropriate specialized skill.
 - Split the monolithic FR delivery flow into 1 lean end-to-end router (`xu-fr-flow`, `A`–`F` with staged stop at `qa-handoff`) plus 7 standalone stage skills (`xu-req-clarify-loop`, `xu-design-review-loop`, `xu-pre-commit-review`, `xu-test-case-loop`, `xu-dev-ut-loop`, `xu-qa-acceptance`, `xu-release-landing`) backed by `xu-code-review`.

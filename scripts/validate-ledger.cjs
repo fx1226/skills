@@ -39,6 +39,7 @@ const READ_ONLY_ROLES = [
   "fr-release-auditor",
 ];
 const DEFECT_RETURN_SOURCES = ["ut", "qa", "release"];
+const CODE_REVIEW_ROUND_LIMIT = 5;
 const SPECIAL_CHECK_STATUSES = ["passed", "failed", "blocked", "not-run", "waived"];
 const DELIVERY_MODES = ["merge-after-qa", "trunk-based"];
 const LITE_REDLINE_KEYS = [
@@ -582,13 +583,16 @@ function validateLoops(ledger, errors) {
       addError(errors, "LOOP_INVALID", basePath, `${basePath} must be an object`);
       continue;
     }
-    const maxRounds = loopState.maxRounds ?? (loopKey === "code" ? 6 : 3);
-    if (!isIntInRange(maxRounds, 1, 20)) {
-      addError(errors, "LOOP_MAX_ROUNDS_INVALID", `${basePath}.maxRounds`, "maxRounds must be an integer between 1 and 20");
+    const isCodeReview = loopKey === "code";
+    const limit = isCodeReview ? CODE_REVIEW_ROUND_LIMIT : 20;
+    const maxRounds = loopState.maxRounds ?? (isCodeReview ? CODE_REVIEW_ROUND_LIMIT : 3);
+    const validLimit = isIntInRange(maxRounds, 1, limit);
+    if (!validLimit) {
+      addError(errors, "LOOP_MAX_ROUNDS_INVALID", `${basePath}.maxRounds`, `maxRounds must be an integer between 1 and ${limit}`);
     }
     if (!Number.isInteger(loopState.validRounds) || loopState.validRounds < 0) {
       addError(errors, "LOOP_VALID_ROUNDS_INVALID", `${basePath}.validRounds`, "validRounds must be a non-negative integer");
-    } else if (isIntInRange(maxRounds, 1, 20) && loopState.validRounds > maxRounds) {
+    } else if (validLimit && loopState.validRounds > maxRounds) {
       addError(
         errors,
         "LOOP_ROUNDS_EXCEEDED",
@@ -688,12 +692,12 @@ function validateLoops(ledger, errors) {
             );
           }
           const isActive = entry.status === "active";
-          if ((!isActive || entry.codeReviewRounds !== undefined) && !isIntInRange(entry.codeReviewRounds, 1, 5)) {
+          if ((!isActive || entry.codeReviewRounds !== undefined) && !isIntInRange(entry.codeReviewRounds, 1, CODE_REVIEW_ROUND_LIMIT)) {
             addError(
               errors,
               "DEFECT_HISTORY_REVIEW_ROUNDS_INVALID",
               `${itemPath}.codeReviewRounds`,
-              "codeReviewRounds must be an integer between 1 and 5"
+              `codeReviewRounds must be an integer between 1 and ${CODE_REVIEW_ROUND_LIMIT}`
             );
           }
           if (isActive) {

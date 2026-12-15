@@ -134,7 +134,7 @@
   },
   "loops": {
     "design": { "validRounds": 1, "maxRounds": 3, "stagnationCount": 0, "openBlockers": [] },
-    "code": { "validRounds": 1, "maxRounds": 6, "stagnationCount": 0, "openBlockers": [] },
+    "code": { "validRounds": 1, "maxRounds": 5, "stagnationCount": 0, "openBlockers": [] },
     "testCase": { "validRounds": 1, "maxRounds": 3, "stagnationCount": 0, "openBlockers": [] }
   },
   "qaHandoff": {

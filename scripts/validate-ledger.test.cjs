@@ -455,20 +455,20 @@ test("两级只读合规性：拒绝口头降级、无批准降级与指纹漂�
   assert.equal(validResult.ok, true, JSON.stringify(validResult.errors));
 });
 
-test("首次代码审查默认允许 6 轮，显式上限优先，设计与用例评审默认 3 轮", () => {
+test("代码首审与复审合计默认最多 5 轮，可收紧；设计与用例评审默认 3 轮", () => {
   const ledger = makeStandardLedger();
   const { code, design, testCase } = ledger.loops;
   for (const loop of [code, design, testCase]) {
     delete loop.maxRounds;
   }
-  code.validRounds = 6;
+  code.validRounds = 5;
   design.validRounds = 3;
   testCase.validRounds = 3;
   const options = { gate: "qa-handoff" };
   const atLimit = validateLedger(ledger, options);
   assert.equal(atLimit.ok, true, JSON.stringify(atLimit.errors));
 
-  code.validRounds = 7;
+  code.validRounds = 6;
   design.validRounds = 4;
   testCase.validRounds = 4;
   const overLimit = validateLedger(ledger, options);
@@ -485,6 +485,26 @@ test("首次代码审查默认允许 6 轮，显式上限优先，设计与用�
   assert.ok(overExplicitLimit.errors.some((error) =>
     error.code === "LOOP_ROUNDS_EXCEEDED" && error.path === "loops.code.validRounds"
   ));
+});
+
+test("调用方不能调高代码审查上限，其他内环仍可独立设置", () => {
+  const ledger = makeStandardLedger();
+  const { code, design } = ledger.loops;
+  design.maxRounds = 20;
+  const options = { gate: "ut-entry" };
+  for (const maxRounds of [1, 5]) {
+    code.maxRounds = maxRounds;
+    code.validRounds = maxRounds;
+    const result = validateLedger(ledger, options);
+    assert.equal(result.ok, true, JSON.stringify(result.errors));
+  }
+  for (const maxRounds of [6, 20]) {
+    code.maxRounds = maxRounds;
+    const result = validateLedger(ledger, options);
+    assert.ok(result.errors.some((error) =>
+      error.code === "LOOP_MAX_ROUNDS_INVALID" && error.path === "loops.code.maxRounds"
+    ));
+  }
 });
 
 test("进行中的缺陷批次可以交接，但完成复审和复测后才通过 QA 门禁", () => {
@@ -545,8 +565,8 @@ test("UT 缺陷回流外环熔断、affectedScope 核验与停滞计数校验", 
   validDefectReturn.utEntry.devDiffSelfReview.snapshot = "git:def5678";
   validDefectReturn.utEntry.codeReview.snapshot = "git:def5678";
   validDefectReturn.qaHandoff.codeSnapshot = "git:def5678";
-  validDefectReturn.loops.code.maxRounds = 6;
-  validDefectReturn.loops.code.validRounds = 6;
+  validDefectReturn.loops.code.maxRounds = 5;
+  validDefectReturn.loops.code.validRounds = 5;
   validDefectReturn.loops.defectReturn = {
     cycles: 1,
     maxCycles: 2,

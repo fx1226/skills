@@ -46,7 +46,7 @@ const REQUIRED_CLAUSES = [
   {
     id: "round-stagnation-time-guardrails",
     description: "轮次上限、连续两轮停滞与 20–30 分钟耗时护栏",
-    patterns: [/1[–-]20/, /20[–-]30/, /连续两轮/],
+    patterns: [/20[–-]30/, /连续两轮/],
   },
   {
     id: "structured-flow-ledger",
@@ -327,7 +327,10 @@ function checkSkillsConsistency(repoRoot) {
     }
 
     for (const clause of isPreCommit ? [] : REQUIRED_CLAUSES) {
-      const missingPattern = clause.patterns.find((pattern) => !pattern.test(combinedMarkdown));
+      const patterns = clause.id === "round-stagnation-time-guardrails"
+        ? [...clause.patterns, skillName === "xu-dev-ut-loop" ? /1[–-]5\b/ : /1[–-]20\b/]
+        : clause.patterns;
+      const missingPattern = patterns.find((pattern) => !pattern.test(combinedMarkdown));
       if (missingPattern) {
         addFailure(
           failures,
