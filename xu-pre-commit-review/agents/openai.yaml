@@ -1,4 +1,4 @@
 interface:
   display_name: "提交前代码审查与复审"
-  short_description: "Git / SVN 提交前审查：每轮集中反馈、逐项答复，同一人审查最多 5 轮"
-  default_prompt: "使用 $xu-pre-commit-review 将拟提交的改动交给同一位独立审查者。每轮审完后一次列出所有问题及位置，逐项答复并复审，首审与复审合计最多 5 轮。只报告能否提交，不提交或推送。"
+  short_description: "Git / SVN 提交前审查：按项目和模块分别送审，各负责人跟进复审，每项目最多 5 轮"
+  default_prompt: "使用 $xu-pre-commit-review 按项目和功能模块分别邀请对应的审查负责人。每轮集中反馈全部问题及位置，逐项答复并交原负责人复审。每项目最多 5 轮，分别报告各范围和整批能否提交，不提交或推送。"

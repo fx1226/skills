@@ -14,7 +14,7 @@ Private collection of Agent Skills used for software engineering work.
 | [`xu-fr-flow`](xu-fr-flow/SKILL.md) | Workflow | Explicit end-to-end FR router (`A`–`F`, staged stop at QA handoff) with versioned handoffs and gate routing |
 | [`xu-req-clarify-loop`](xu-req-clarify-loop/SKILL.md) | Engineering | Read-only requirements clarification, feasibility check, `lite` redline evaluation and Gate A/AB confirmation |
 | [`xu-design-review-loop`](xu-design-review-loop/SKILL.md) | Engineering | Role-isolated technical design and independent read-only review with bounded rework and explicit human approval |
-| [`xu-pre-commit-review`](xu-pre-commit-review/SKILL.md) | Workflow | Git/SVN pre-commit review: respond to every comment, return changes to the same reviewer and report readiness without committing or pushing |
+| [`xu-pre-commit-review`](xu-pre-commit-review/SKILL.md) | Workflow | Git/SVN pre-commit review: route each project and module to its review owner, resolve every comment and report readiness without committing or pushing |
 | [`xu-write-richsun-test-case`](xu-write-richsun-test-case/SKILL.md) | Engineering | Standalone Richsun case writing with the current 12-field template, field-level guidance, and execution-record boundaries |
 | [`xu-write-hillstone-test-case`](xu-write-hillstone-test-case/SKILL.md) | Engineering | Standalone Hillstone case writing with the standard case table, automation assessment, and optional complete UT document structure |
 | [`xu-test-case-loop`](xu-test-case-loop/SKILL.md) | Engineering | FR shift-left pre-drafting, formal case loop, and independent read-only review through Gate C (using the Richsun or Hillstone writing skill selected by the actual template) |
@@ -47,7 +47,7 @@ Each ledger-managed step resolves to exactly one state: `ADVANCE`, `WAIT_USER`, 
 Routine transitions emit a 6–8 line status card; sparse `flow-ledger` JSON (schema v1) is emitted only for cross-session handoff, ledger validation, or an explicit user request.
 Each ledger-managed standalone stage (`xu-req-clarify-loop`, `xu-design-review-loop`, `xu-test-case-loop`, `xu-dev-ut-loop`, `xu-qa-acceptance`, `xu-release-landing`) ships a self-contained `references/dispatch-and-ledger.md`; see [subagent dispatch and handoff](xu-fr-flow/references/subagent-dispatch.md) for the shared capability model.
 
-Use `xu-code-review` for a single read-only review. `xu-pre-commit-review` uses the same independent reviewer throughout. Each round ends with one consolidated list of findings and their locations. The initial review and re-reviews together are capped at five rounds. Callers may lower this limit and manage their own ledgers. Review approval is not a commit or push.
+Use `xu-code-review` for a single read-only review. `xu-pre-commit-review` routes each affected project and module to its own independent review owner. Each owner reports all findings and locations together and follows up on the replies. A project gets at most five rounds, regardless of reviewer count. The batch is ready only when every project and module is approved. Callers may lower this limit and manage their own ledgers. Review approval is not a commit or push.
 High-risk downstream landing skills (`xu-qa-acceptance`, `xu-release-landing`) and the top-level router (`xu-fr-flow`) set `disable-model-invocation: true` so they only run on explicit user invocation.
 
 This repository does not maintain harness-specific agent profiles or runner scripts; orchestrators bind logical `fr-*` roles through the current harness's isolated subagent capability.
