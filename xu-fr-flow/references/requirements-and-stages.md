@@ -80,7 +80,7 @@
   重新验收须完整新决定。decision 是结构化一致性校验，不是密码学签名，证据仍须可外部核对。
 - 只读角色为 `enforced` 或 `verified-zero-write`，非只读角色为 `na`；降级须记录批准与一致的前后指纹。
 - 门禁状态：`pending`、`confirmed`、`waived`、`invalidated`。
-- 代码审查 `loops.code.maxRounds` 默认 5，只可调低。首审和复审按正式结论累计，状态卡记 `code 0/5`。其他内环 `maxRounds` 为 `1–20`；`stagnationCount >= 2` 须停止汇报。
+- 代码审查 `loops.code.maxRounds` 默认 5，只可调低。各项目按正式结论计轮，同批改版或补证不重置，状态卡记 `code 0/5`。上次审查通过结案后，正式回流的新缺陷批次独立计轮，保留历史并遵守外环限制。其他内环 `maxRounds` 为 `1–20`；`stagnationCount >= 2` 须停止汇报。
 - 外环 `maxCycles` 默认 2，可设 `1–10`；UT 批次须 `fullRoundCompleted: true` 后才允许批量回流，`source` 记 `ut`／`qa`／`release`。
   批次刚发起记 `active`，复审及复测证据齐全后记 `completed`；本流程按 `xu-pre-commit-review` 返回的实际复审结论记录 `codeReviewRounds`（单批 1–5）。
 - 门禁 D／E／F 分别绑定 `candidateBuild`、`candidateBuild + mergeAuthorized`、`releaseVersion`；E／F 还依赖前序门禁链。
@@ -92,7 +92,7 @@
 | --- | --- | --- | --- |
 | 1 需求与可行性 | `requirements` | A／AB | 来源、目标与非目标、可判定验收条件及来源、待确认项、可行性、风险与依赖；`lite` 记五项红线布尔结果与 AB 授权 |
 | 2 技术设计 | `design` + `requirements` | B | 方案与影响面、接口与状态、独立评审结论、确认的设计版本与实现授权 |
-| 3 实现与代码审查 | `codeSnapshot` | `ut-entry` | 实现范围、自测、完整 diff 自查、独立代码审查、未解阻塞与影响面 |
+| 3 实现与代码审查 | `codeSnapshot` | `ut-entry` | 调用方核对实现范围、同版自测与本阶段必验结果、完整 diff 自查、独立审查结论、未解阻塞与影响面。提交条件另行核实。 |
 | 4 正式用例 | `testCases`（`formal`） | C | 覆盖映射、独立评审、结论与用户确认版本；`pre-draft` 不满足 C |
 | 5 研发黑盒 UT | `buildOrDevice` + 已审快照 | `qa-handoff` | 逐例状态、缺陷批次、复测快照与构建、`fullRoundCompleted`、交接边界 |
 | 6 QA 与候选验收 | `candidateBuild` | D | QA 汇总、专项判定、缺陷回流、剩余风险接受与 QA 负责人结论 |

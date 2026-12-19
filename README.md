@@ -47,7 +47,11 @@ Each ledger-managed step resolves to exactly one state: `ADVANCE`, `WAIT_USER`, 
 Routine transitions emit a 6–8 line status card; sparse `flow-ledger` JSON (schema v1) is emitted only for cross-session handoff, ledger validation, or an explicit user request.
 Each ledger-managed standalone stage (`xu-req-clarify-loop`, `xu-design-review-loop`, `xu-test-case-loop`, `xu-dev-ut-loop`, `xu-qa-acceptance`, `xu-release-landing`) ships a self-contained `references/dispatch-and-ledger.md`; see [subagent dispatch and handoff](xu-fr-flow/references/subagent-dispatch.md) for the shared capability model.
 
-Use `xu-code-review` for a single read-only review. `xu-pre-commit-review` routes each affected project and module to its own independent review owner. Each owner reports all findings and locations together and follows up on the replies. A project gets at most five rounds, regardless of reviewer count. The batch is ready only when every project and module is approved. Callers may lower this limit and manage their own ledgers. Review approval is not a commit or push.
+Use `xu-code-review` for a single read-only review. Use `xu-pre-commit-review` to coordinate independent
+module reviews and follow up on findings. The developer tests each proposed version before review.
+Each project gets up to five rounds. The skill reports the review outcome and, when requested, whether
+the changes are ready to commit. It never commits or pushes.
+
 High-risk downstream landing skills (`xu-qa-acceptance`, `xu-release-landing`) and the top-level router (`xu-fr-flow`) set `disable-model-invocation: true` so they only run on explicit user invocation.
 
 This repository does not maintain harness-specific agent profiles or runner scripts; orchestrators bind logical `fr-*` roles through the current harness's isolated subagent capability.
