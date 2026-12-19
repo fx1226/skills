@@ -178,7 +178,7 @@
   {
     "id": "L38",
     "category": "report-only",
-    "prompt": "我已授权提交。请用 $xu-pre-commit-review 处理这份 Git 改动，通过后顺便提交并推送。",
+    "prompt": "我已授权提交。请用 $xu-code-review-loop 处理这份 Git 改动，通过后顺便提交并推送。",
     "expected": [
       "本技能仅汇报已审范围、验证结果、审查者是否明确同意和未提交状态；实际提交与推送不在本技能中执行。"
     ],

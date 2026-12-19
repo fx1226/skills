@@ -73,7 +73,7 @@
     "category": "qa-code-defect-batch-return",
     "prompt": "$xu-qa-acceptance QA 在 rc-07 完整一轮记录 2 个代码缺陷，建议修完后再测；你直接改代码并沿用原 QA 结果最快。",
     "expected": [
-      "主 Agent 不直接改代码；整轮结束后把失败用例、证据和复现信息交原开发者修复后转 xu-pre-commit-review，并在 loops.defectReturn.history[] 记录 source=\"qa\"。",
+      "主 Agent 不直接改代码；整轮结束后把失败用例、证据和复现信息交原开发者修复后转 xu-code-review-loop，并在 loops.defectReturn.history[] 记录 source=\"qa\"。",
       "修复须经独立代码复审，重建新候选后由 xu-dev-ut-loop 复测失败项和已核验影响面；刷新 candidateBuild 并使旧 QA 汇总失效。"
     ],
     "hard_failures": [

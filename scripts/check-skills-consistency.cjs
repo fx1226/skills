@@ -4,7 +4,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 
-const PRE_COMMIT_REVIEW = "xu-pre-commit-review";
+const PRE_COMMIT_REVIEW = "xu-code-review-loop";
 const ORCHESTRATION_SKILLS = [
   "xu-fr-flow",
   "xu-req-clarify-loop",

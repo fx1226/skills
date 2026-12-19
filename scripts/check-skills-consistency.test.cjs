@@ -36,10 +36,10 @@ test("提交前审查使用独立入口和语义角色，不套用台账条款",
   const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "pre-commit-review-"));
   try {
     copyRepoSubset(tempRoot);
-    const skill = "xu-pre-commit-review";
+    const skill = "xu-code-review-loop";
     const entry = path.join(tempRoot, skill, "SKILL.md");
     const original = fs.readFileSync(entry, "utf8");
-    assert.match(original, /^name: xu-pre-commit-review$/m);
+    assert.match(original, /^name: xu-code-review-loop$/m);
     assert.match(original, /```mermaid\s+flowchart/);
     assert.match(original, /:::developer/);
     assert.match(original, /:::reviewer/);
@@ -63,7 +63,7 @@ test("检出技能目录内残留 HTML 资产、死链、外逸链接与缺失�
   try {
     copyRepoSubset(tempRoot);
 
-    fs.writeFileSync(path.join(tempRoot, "xu-pre-commit-review", "stray-diagram.html"), "<html></html>");
+    fs.writeFileSync(path.join(tempRoot, "xu-code-review-loop", "stray-diagram.html"), "<html></html>");
 
     const designSkillPath = path.join(tempRoot, "xu-design-review-loop", "SKILL.md");
     const designContent = fs.readFileSync(designSkillPath, "utf8");
@@ -101,7 +101,7 @@ test("检出超长正文、缺失离散终态、旧运行器和 Harness 绑定",
     fs.appendFileSync(frSkillPath, `\n${"长".repeat(221)}\n`);
     fs.mkdirSync(path.join(tempRoot, ".opencode", "agents"), { recursive: true });
     fs.writeFileSync(path.join(tempRoot, ".opencode", "agents", "legacy.md"), "legacy\n");
-    fs.writeFileSync(path.join(tempRoot, "xu-pre-commit-review", "workflow.js"), "return null;\n");
+    fs.writeFileSync(path.join(tempRoot, "xu-code-review-loop", "workflow.js"), "return null;\n");
 
     for (const skillName of ORCHESTRATION_SKILLS) {
       const skillPath = path.join(tempRoot, skillName, "SKILL.md");

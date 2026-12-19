@@ -99,7 +99,7 @@
 - 动作：停止放量、关闭开关、回退制品/配置/迁移、隔离流量、验证健康、通知相关方。
 - 记录 `rollbackTriggered: true`、`releaseAccepted: false`、时间线、指标、日志和受影响版本。
 - 保留现场，不在回退前清理日志或覆盖制品；回退动作本身也须有授权或预先约定的条件式授权。
-- 缺陷回流：交原开发者修复后用 `xu-pre-commit-review` 送审，标注 `source: "release"`，
+- 缺陷回流：交原开发者修复后用 `xu-code-review-loop` 送审，标注 `source: "release"`，
   附 `releaseVersion`/`mergedRevision`、复现、影响面和证据。
 - 修复、复审、重建后重新走阶段 F；旧灰度证据不得复用。
 - 回退后不得宣称发布通过；是否重新发布由发布负责人决定。

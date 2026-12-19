@@ -25,7 +25,7 @@
    `beforeFingerprint === afterFingerprint`，并在台账和结论中记录 `readOnlyMode`、批准依据及前后指纹。
 
 - 上游角色共用上下文、只读模式不合规、缺少批准记录、指纹不一致或检出非预期写入时，不信任相关评审产物并停止执行。
-- 代码评审或用例评审失效时，分别回到 `xu-pre-commit-review` 或 `xu-test-case-loop`；本技能不补做评审。
+- 代码评审或用例评审失效时，分别回到 `xu-code-review-loop` 或 `xu-test-case-loop`；本技能不补做评审。
 - 外部人工代码审查可记 `actorType: "external-human"` 与可核对身份，不虚构 Agent 会话或句柄。
 
 ## 状态卡与按需台账
