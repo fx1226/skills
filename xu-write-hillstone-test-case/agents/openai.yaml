@@ -1,4 +1,0 @@
-interface:
-  display_name: "Xu Write Hillstone Test Case"
-  short_description: "按 Hillstone 标准用例表或完整 UT 模板编写、修订和自查测试用例"
-  default_prompt: "使用 $xu-write-hillstone-test-case，先分析需求、测试点与风险，再按 Hillstone 实际模板撰写可复现、可判定、可转化为 Python 脚本的用例，并如实填写自动化与执行栏目。"

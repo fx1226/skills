@@ -15,9 +15,8 @@ Private collection of Agent Skills used for software engineering work.
 | [`xu-req-clarify-loop`](xu-req-clarify-loop/SKILL.md) | Engineering | Read-only requirements clarification, feasibility check, `lite` redline evaluation and Gate A/AB confirmation |
 | [`xu-design-review-loop`](xu-design-review-loop/SKILL.md) | Engineering | Role-isolated technical design and independent read-only review with bounded rework and explicit human approval |
 | [`xu-code-review-loop`](xu-code-review-loop/SKILL.md) | Workflow | Git/SVN pre-commit review: route each project and module to its review owner, resolve every comment and report readiness without committing or pushing |
-| [`xu-write-richsun-test-case`](xu-write-richsun-test-case/SKILL.md) | Engineering | Standalone Richsun case writing with the current 12-field template, field-level guidance, and execution-record boundaries |
-| [`xu-write-hillstone-test-case`](xu-write-hillstone-test-case/SKILL.md) | Engineering | Standalone Hillstone case writing with the standard case table, automation assessment, and optional complete UT document structure |
-| [`xu-test-case-loop`](xu-test-case-loop/SKILL.md) | Engineering | FR shift-left pre-drafting, formal case loop, and independent read-only review through Gate C (using the Richsun or Hillstone writing skill selected by the actual template) |
+| [`xu-write-test-case`](xu-write-test-case/SKILL.md) | Engineering | Design, write, convert and check cases using the [Richsun 12-field form](xu-write-test-case/references/richsun/template.md), [Hillstone seven-row form or full UT specification](xu-write-test-case/references/hillstone/template.md), or a supplied template |
+| [`xu-test-case-loop`](xu-test-case-loop/SKILL.md) | Engineering | FR shift-left pre-drafting, formal case loop, and independent read-only review through Gate C (using `xu-write-test-case` with the applicable Richsun or Hillstone template) |
 | [`xu-dev-ut-loop`](xu-dev-ut-loop/SKILL.md) | Engineering | Full-round developer black-box UT execution on Gate C confirmed cases, batch defect rework, retest and QA handoff |
 | [`xu-qa-acceptance`](xu-qa-acceptance/SKILL.md) | Engineering | Explicit QA handoff verification, risk-based special checks, QA defect routing and Gate D candidate acceptance evidence |
 | [`xu-release-landing`](xu-release-landing/SKILL.md) | Engineering | Explicit candidate freeze, pre-merge diff verification and Gate E merge control, followed by canary/rollback and Gate F closeout |
@@ -45,6 +44,8 @@ Their prose lines stay within 220 characters outside tables and code fences.
 The FR workflows are capability-driven and harness-agnostic. They use isolated roles, stable context identities (`contextId` + `contextScope`), two-tier read-only isolation, and explicit human gates (`standard` A/B/C/D/E/F or `lite` AB/C/D/E/F) alongside technical handoff checkpoints (`ut-entry`, `qa-handoff`).
 Each ledger-managed step resolves to exactly one state: `ADVANCE`, `WAIT_USER`, or `BLOCKED`.
 Routine transitions emit a 6–8 line status card; sparse `flow-ledger` JSON (schema v1) is emitted only for cross-session handoff, ledger validation, or an explicit user request.
+For test points or a draft, invoke `$xu-write-test-case` directly. For example, use `$xu-write-test-case 按盛阳模板写一条端口越界用例` or `$xu-write-test-case 把这份用例转换为山石七栏表`. A content draft needs no company selection.
+
 Each ledger-managed standalone stage (`xu-req-clarify-loop`, `xu-design-review-loop`, `xu-test-case-loop`, `xu-dev-ut-loop`, `xu-qa-acceptance`, `xu-release-landing`) ships a self-contained `references/dispatch-and-ledger.md`; see [subagent dispatch and handoff](xu-fr-flow/references/subagent-dispatch.md) for the shared capability model.
 
 Use `xu-code-review` for a single read-only review. Use `xu-code-review-loop` to coordinate independent

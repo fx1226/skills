@@ -5,6 +5,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const PRE_COMMIT_REVIEW = "xu-code-review-loop";
+const CASE_WRITER = "xu-write-test-case";
+const CASE_WRITER_CALLERS = ["xu-test-case-loop", "xu-dev-ut-loop"];
 const ORCHESTRATION_SKILLS = [
   "xu-fr-flow",
   "xu-req-clarify-loop",
@@ -222,7 +224,8 @@ function checkSkillsConsistency(repoRoot) {
     }
   }
 
-  for (const skillName of ORCHESTRATION_SKILLS) {
+  const checkedSkills = [...ORCHESTRATION_SKILLS, CASE_WRITER];
+  for (const skillName of checkedSkills) {
     const skillDir = path.join(resolvedRoot, skillName);
     if (!fs.existsSync(skillDir)) {
       addFailure(failures, "SKILL_DIR_MISSING", skillName, `Missing skill directory "${skillName}"`);
@@ -233,6 +236,13 @@ function checkSkillsConsistency(repoRoot) {
     if (!fs.existsSync(skillMdPath)) {
       addFailure(failures, "SKILL_MD_MISSING", `${skillName}/SKILL.md`, "Missing SKILL.md");
       continue;
+    }
+
+    if (CASE_WRITER_CALLERS.includes(skillName)) {
+      const entry = fs.readFileSync(skillMdPath, "utf8");
+      if (!entry.includes(CASE_WRITER) || /xu-write-(richsun|hillstone)-test-case/.test(entry)) {
+        addFailure(failures, "CASE_WRITER_ROUTING", `${skillName}/SKILL.md`, `Use ${CASE_WRITER} with the selected template`);
+      }
     }
 
     if (EXPLICIT_ONLY_SKILLS.includes(skillName)) {
@@ -262,7 +272,14 @@ function checkSkillsConsistency(repoRoot) {
     // The caller owns any ledger. Standalone pre-commit review ends at the report.
     const isPreCommit = skillName === PRE_COMMIT_REVIEW;
     let requiredRefs = ["references/dispatch-and-ledger.md"];
-    if (isPreCommit) {
+    if (skillName === CASE_WRITER) {
+      requiredRefs = [
+        "references/test-analysis.md", "references/field-writing-guide.md", "references/examples-and-lint.md",
+        ...["richsun", "hillstone"].flatMap((company) => [
+          `references/${company}/template.md`, `references/${company}/examples.md`,
+        ]),
+      ];
+    } else if (isPreCommit) {
       requiredRefs = [];
       const entry = fs.readFileSync(skillMdPath, "utf8");
       if (!entry.includes("`xu-code-review`") || !fs.existsSync(path.join(resolvedRoot, "xu-code-review", "SKILL.md"))) {
@@ -302,7 +319,7 @@ function checkSkillsConsistency(repoRoot) {
       }
     }
 
-    const isStandalone = STANDALONE_SKILLS.includes(skillName);
+    const isStandalone = skillName === CASE_WRITER || STANDALONE_SKILLS.includes(skillName);
     let combinedMarkdown = "";
     for (const markdownPath of markdownFiles) {
       const markdownContent = fs.readFileSync(markdownPath, "utf8");
@@ -326,6 +343,7 @@ function checkSkillsConsistency(repoRoot) {
       checkLinksInFile(resolvedRoot, markdownPath, isStandalone ? skillDir : null, failures);
     }
 
+    if (skillName === CASE_WRITER) continue; // Writing alone has no workflow ledger or gates.
     for (const clause of isPreCommit ? [] : REQUIRED_CLAUSES) {
       const patterns = clause.id === "round-stagnation-time-guardrails"
         ? [...clause.patterns, skillName === "xu-dev-ut-loop" ? /1[–-]5\b/ : /1[–-]20\b/]
@@ -357,7 +375,7 @@ function checkSkillsConsistency(repoRoot) {
 
   return {
     ok: failures.length === 0,
-    checkedSkills: ORCHESTRATION_SKILLS,
+    checkedSkills,
     failures,
   };
 }

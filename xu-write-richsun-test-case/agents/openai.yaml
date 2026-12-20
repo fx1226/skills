@@ -1,4 +1,0 @@
-interface:
-  display_name: "Xu Write Richsun Test Case"
-  short_description: "按 Richsun 现行模板编写、精简、修订或自查测试用例"
-  default_prompt: "使用 $xu-write-richsun-test-case，先分析需求、测试点与风险，再按 Richsun 默认或用户实际模板逐栏撰写可复现、可判定、可转化为 Python 脚本的测试用例。"

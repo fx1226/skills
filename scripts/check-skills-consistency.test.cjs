@@ -15,7 +15,7 @@ function copyRepoSubset(targetDir) {
       fs.copyFileSync(path.join(REPO_ROOT, rootFile), path.join(targetDir, rootFile));
     }
   }
-  for (const extraDir of ["c-coding-standards", "svn-code-review", "xu-code-review", "xu-write-richsun-test-case", "xu-write-hillstone-test-case", "write_richsun_log", "note-take", "docs"]) {
+  for (const extraDir of ["c-coding-standards", "svn-code-review", "xu-code-review", "xu-write-test-case", "write_richsun_log", "note-take", "docs"]) {
     const sourceDir = path.join(REPO_ROOT, extraDir);
     if (fs.existsSync(sourceDir)) {
       fs.cpSync(sourceDir, path.join(targetDir, extraDir), { recursive: true });
@@ -29,7 +29,25 @@ function copyRepoSubset(targetDir) {
 test("真实仓库通过全部跨技能一致性检查", () => {
   const report = checkSkillsConsistency(REPO_ROOT);
   assert.equal(report.ok, true, JSON.stringify(report.failures, null, 2));
-  assert.deepEqual(report.checkedSkills, ORCHESTRATION_SKILLS);
+  assert.deepEqual(report.checkedSkills, [...ORCHESTRATION_SKILLS, "xu-write-test-case"]);
+});
+
+test("统一撰写技能保留两套模板，两个工作流都能找到同一入口", (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "case-writer-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  copyRepoSubset(root);
+  for (const company of ["richsun", "hillstone"]) {
+    fs.unlinkSync(path.join(root, "xu-write-test-case", "references", company, "template.md"));
+  }
+  for (const caller of ["xu-test-case-loop", "xu-dev-ut-loop"]) {
+    const file = path.join(root, caller, "SKILL.md");
+    fs.writeFileSync(file, fs.readFileSync(file, "utf8").replaceAll("xu-write-test-case", "xu-write-richsun-test-case"));
+  }
+  const { failures } = checkSkillsConsistency(root);
+  for (const company of ["richsun", "hillstone"]) {
+    assert.ok(failures.some((f) => f.code === "REQUIRED_REF_MISSING" && f.path.endsWith(`/${company}/template.md`)));
+  }
+  assert.equal(failures.filter((f) => f.code === "CASE_WRITER_ROUTING").length, 2);
 });
 
 test("提交前审查使用独立入口和语义角色，不套用台账条款", () => {

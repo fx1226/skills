@@ -1,0 +1,4 @@
+interface:
+  display_name: "测试用例撰写"
+  short_description: "推导测试点，按盛阳、山石或实际模板撰写、修订和自查测试用例"
+  default_prompt: "使用 $xu-write-test-case，根据需求分析测试点，按提供的模板撰写可复现、可判定的测试用例。"

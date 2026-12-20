@@ -1,4 +1,4 @@
 interface:
   display_name: "Xu Test Case Loop"
   short_description: "FR 阶段用例预起草、正式定稿、独立只读评审闭环与门禁 C 推进"
-  default_prompt: "使用 $xu-test-case-loop，按实际模板选择 xu-write-richsun-test-case 或 xu-write-hillstone-test-case，组织用例作者与独立只读 Reviewer 完成预起草、正式评审或单次只读评审，直至准备门禁 C 确认。"
+  default_prompt: "使用 $xu-test-case-loop，使用 xu-write-test-case 并按实际模板选择对应规则，组织用例作者与独立只读 Reviewer 完成预起草、正式评审或单次只读评审，直至准备门禁 C 确认。"
