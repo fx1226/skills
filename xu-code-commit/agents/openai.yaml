@@ -1,0 +1,4 @@
+interface:
+  display_name: "代码提交"
+  short_description: "撰写与检查 Git／SVN 提交信息，按授权提交并核验结果"
+  default_prompt: "使用 $xu-code-commit 按本次实际变更撰写简洁的约定式提交信息，仅执行我明确授权的提交或推送。"

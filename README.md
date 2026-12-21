@@ -15,6 +15,7 @@ Private collection of Agent Skills used for software engineering work.
 | [`xu-req-clarify-loop`](xu-req-clarify-loop/SKILL.md) | Engineering | Read-only requirements clarification, feasibility check, `lite` redline evaluation and Gate A/AB confirmation |
 | [`xu-design-review-loop`](xu-design-review-loop/SKILL.md) | Engineering | Role-isolated technical design and independent read-only review with bounded rework and explicit human approval |
 | [`xu-code-review-loop`](xu-code-review-loop/SKILL.md) | Workflow | Git/SVN pre-commit review: route each project and module to its review owner, resolve every comment and report readiness without committing or pushing |
+| [`xu-code-commit`](xu-code-commit/SKILL.md) | Engineering | Draft and check Git/SVN commit messages, commit authorized changes and verify the result |
 | [`xu-write-test-case`](xu-write-test-case/SKILL.md) | Engineering | Design, write, convert and check cases using the [Richsun 12-field form](xu-write-test-case/references/richsun/template.md), [Hillstone seven-row form or full UT specification](xu-write-test-case/references/hillstone/template.md), or a supplied template |
 | [`xu-test-case-loop`](xu-test-case-loop/SKILL.md) | Engineering | FR shift-left pre-drafting, formal case loop, and independent read-only review through Gate C (using `xu-write-test-case` with the applicable Richsun or Hillstone template) |
 | [`xu-dev-ut-loop`](xu-dev-ut-loop/SKILL.md) | Engineering | Full-round developer black-box UT execution on Gate C confirmed cases, batch defect rework, retest and QA handoff |
