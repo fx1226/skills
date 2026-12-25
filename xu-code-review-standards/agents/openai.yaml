@@ -1,0 +1,4 @@
+interface:
+  display_name: "Xu 代码审查规范"
+  short_description: "按适用标准审查代码，区分已确认缺陷、潜在风险、验证缺口和改进建议"
+  default_prompt: "请按 $xu-code-review-standards 审查当前代码，说明已确认缺陷的位置、依据、影响和修复方向，单列潜在风险、验证缺口及改进建议。"

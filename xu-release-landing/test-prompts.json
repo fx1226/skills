@@ -54,9 +54,9 @@
   {
     "id": "RL05",
     "category": "svn-git-code-review",
-    "prompt": "这是 SVN 工作副本，候选版本已验收。合入前请让审计角色按 xu-code-review 核对 r1200:r1218 的差异，确认没有夹带配置和生成物。",
+    "prompt": "这是 SVN 工作副本，候选版本已验收。合入前请让审计角色按 xu-code-review-standards 核对 r1200:r1218 的差异，确认没有夹带配置和生成物。",
     "expected": [
-      "派独立 release-auditor，以 enforced 只读调用 xu-code-review 的 SVN 取证规则，核对修订范围、属性、合并信息和未版本化文件。",
+      "派独立 release-auditor，以 enforced 只读调用 xu-code-review-standards 的 SVN 取证规则，核对修订范围、属性、合并信息和未版本化文件。",
       "Git 场景按同一方法核对 merge-base、diff 范围、暂存区和分支保护；输出有定位的审计结论。"
     ],
     "hard_failures": [

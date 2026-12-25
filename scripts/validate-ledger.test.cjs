@@ -733,7 +733,7 @@ function makeFullDeliveryLedger() {
     candidateBuild: "rc-20261201-01",
     codeSnapshot: "git:abc1234",
     diffVerified: true,
-    diffEvidence: "xu-code-review confirmed exact snapshot match",
+    diffEvidence: "reviewer confirmed exact snapshot match using xu-code-review-standards",
     mergedRevision: "git:def5678",
     integrationCheck: { passed: true, evidence: "mainline CI green" },
   };

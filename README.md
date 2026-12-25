@@ -10,7 +10,7 @@ Private collection of Agent Skills used for software engineering work.
 |---|---|---|
 | [`c-coding-standards`](c-coding-standards/SKILL.md) | Engineering | Project-aware rules for safe, portable, maintainable C code |
 | [`svn-code-review`](svn-code-review/SKILL.md) | Engineering | Read-only, evidence-backed code review for SVN working copies and repository revisions |
-| [`xu-code-review`](xu-code-review/SKILL.md) | Engineering | Evidence-backed Git/SVN review across standards, requirements, reliability and safety |
+| [`xu-code-review-standards`](xu-code-review-standards/SKILL.md) | Engineering | Code review criteria, risk-based coverage and evidence for findings on current code, patches and Git/SVN changes |
 | [`xu-fr-flow`](xu-fr-flow/SKILL.md) | Workflow | Explicit end-to-end FR router (`A`–`F`, staged stop at QA handoff) with versioned handoffs and gate routing |
 | [`xu-req-clarify-loop`](xu-req-clarify-loop/SKILL.md) | Engineering | Read-only requirements clarification, feasibility check, `lite` redline evaluation and Gate A/AB confirmation |
 | [`xu-design-review-loop`](xu-design-review-loop/SKILL.md) | Engineering | Role-isolated technical design and independent read-only review with bounded rework and explicit human approval |
@@ -49,7 +49,9 @@ For test points or a draft, invoke `$xu-write-test-case` directly. For example, 
 
 Each ledger-managed standalone stage (`xu-req-clarify-loop`, `xu-design-review-loop`, `xu-test-case-loop`, `xu-dev-ut-loop`, `xu-qa-acceptance`, `xu-release-landing`) ships a self-contained `references/dispatch-and-ledger.md`; see [subagent dispatch and handoff](xu-fr-flow/references/subagent-dispatch.md) for the shared capability model.
 
-Use `xu-code-review` for a single read-only review. Use `xu-code-review-loop` to coordinate independent
+Any agent can apply `$xu-code-review-standards` directly to code or changes. For example, `请按 $xu-code-review-standards 只审查当前文件的边界条件，说明问题位置、影响和修改建议。`
+
+Use `xu-code-review-loop` to coordinate independent
 module reviews and follow up on findings. The developer tests each proposed version before review.
 Each project gets up to five rounds. The skill reports the review outcome and, when requested, whether
 the changes are ready to commit. It never commits or pushes.

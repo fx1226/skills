@@ -11,7 +11,7 @@
 - 每个变更路径要能对应需求、用例或风险说明；无法追溯的改动按阻塞处理。
 - 检查生成物、依赖锁文件、配置、迁移、密钥、证书、子模块、符号链接和换行符。
 - 构建输入变化时重新构建并比对哈希；候选构建与待合入 diff 不对应时停止。
-- 审计按 `xu-code-review` 的 Standards/Spec/Reliability & Safety 三轴进行，结论只适用于同一快照。
+- 审计按 `xu-code-review-standards` 的 Standards/Spec/Reliability & Safety 三轴进行，结论只适用于同一快照。
 
 ### SVN 核对清单
 

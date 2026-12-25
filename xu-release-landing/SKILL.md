@@ -31,7 +31,7 @@ disable-model-invocation: true
 
 | 角色 | 逻辑标识/独立别名 | 职责 | 隔离 |
 | --- | --- | --- | --- |
-| 发布审计 Agent | `fr-release-auditor`/`release-auditor` | E：按 `xu-code-review` 方法只读比对 SVN/Git 待合入差异与已验 `codeSnapshot`/`candidateBuild`；F：核对制品哈希、配置/迁移、监控告警、回退预案及灰度指标证据 | 强制只读 `enforced` |
+| 发布审计 Agent | `fr-release-auditor`/`release-auditor` | E：按 `xu-code-review-standards`只读比对 SVN/Git 待合入差异与已验 `codeSnapshot`/`candidateBuild`；F：核对制品哈希、配置/迁移、监控告警、回退预案及灰度指标证据 | 强制只读 `enforced` |
 | 发布责任人 | `fr-release-owner`/`release-owner` | 维护者：合入授权与门禁 E；发布负责人：发布/放量/回退决策与门禁 F；产品负责人：业务验收关闭 | `actorType: "external-human"` |
 
 - 审计与决策分离：审计结论不能替代维护者授权，维护者授权也不能替代审计证据。
@@ -80,7 +80,7 @@ disable-model-invocation: true
 | 步骤 | 阶段 | 输入与动作 | 完成条件 |
 | --- | --- | --- | --- |
 | 1. 候选冻结 | E | 汇总门禁 D 证据、需求/设计/用例版本、源码快照、候选构建与制品哈希 | 追溯链完整且同源；候选冻结后源码、构建或配置变化按新候选重估 |
-| 2. 差异核验 | E | `release-auditor` 调用 `xu-code-review`，只读比对 SVN/Git 待合入差异与已验版本 | diff 与已验快照/候选构建一致，无无关改动；审计阻塞清零 |
+| 2. 差异核验 | E | `release-auditor` 依据 `xu-code-review-standards` 只读比对 SVN/Git 待合入差异与已验版本 | diff 与已验快照/候选构建一致，无无关改动；审计阻塞清零 |
 | 3. 授权与合入 | E | 维护者给出 `mergeAuthorized: true` 及目标分支；主 Agent 在单独授权下执行合入或推送 | 合入结果可复核，记录 `versions.mergedRevision` |
 | 4. 集成验证 | E | 在主线运行 CI/集成与必要冒烟，核对配置与迁移 | 结果通过且对应 `mergedRevision`；确认门禁 E |
 | 5. 发布前置 | F | 核对制品、配置/迁移、监控告警、容量、开关默认值与回退预案 | `rollbackReady: true`，发布授权明确，观察阈值已定 |

@@ -198,7 +198,7 @@ node scripts/validate-ledger.cjs --gate F --standalone --pending path/to/ledger.
     "candidateBuild": "rc-20261201-01",
     "codeSnapshot": "git:abc1234",
     "diffVerified": true,
-    "diffEvidence": "xu-code-review diff matches approved snapshot",
+    "diffEvidence": "xu-code-review-standards diff matches approved snapshot",
     "mergedRevision": "git:def5678",
     "integrationCheck": { "passed": true, "evidence": "mainline CI green" }
   },

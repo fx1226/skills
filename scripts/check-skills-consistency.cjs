@@ -282,8 +282,12 @@ function checkSkillsConsistency(repoRoot) {
     } else if (isPreCommit) {
       requiredRefs = [];
       const entry = fs.readFileSync(skillMdPath, "utf8");
-      if (!entry.includes("`xu-code-review`") || !fs.existsSync(path.join(resolvedRoot, "xu-code-review", "SKILL.md"))) {
-        addFailure(failures, "REVIEW_SKILL_MISSING", skillName, "Pre-commit review must delegate the review method to xu-code-review");
+      const reviewStandards = "xu-code-review-standards";
+      const standardsPath = path.join(resolvedRoot, reviewStandards, "SKILL.md");
+      if (!entry.includes(`\`${reviewStandards}\``) || !fs.existsSync(standardsPath)) {
+        addFailure(failures, "REVIEW_SKILL_MISSING", skillName, `Pre-commit review must use ${reviewStandards}`);
+      } else if (!/^name:\s*xu-code-review-standards\s*$/m.test(extractFrontmatter(fs.readFileSync(standardsPath, "utf8")))) {
+        addFailure(failures, "REVIEW_SKILL_NAME_MISMATCH", `${reviewStandards}/SKILL.md`, `Skill name must be ${reviewStandards}`);
       }
     } else if (skillName === "xu-fr-flow") {
       requiredRefs = ["references/requirements-and-stages.md", "references/subagent-dispatch.md"];

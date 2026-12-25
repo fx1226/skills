@@ -2,10 +2,12 @@
 
 ## Unreleased
 
+- Rename `xu-code-review` to `xu-code-review-standards`. The standard covers review scope, depth, evidence and reporting. Assignments and review rounds remain with the calling workflow.
+
 - Rename `xu-dev-review-loop` to `xu-code-review-loop`. Route each affected project and module to its own review owner. Each owner reports all findings with locations together each round and confirms every fix or reasoned reply. Initial review and re-reviews share a five-round ceiling per project. Re-review scope follows impact; the workflow reports readiness to the user and never commits or pushes.
 
 - Consolidate the two company-specific writers into `xu-write-test-case`. Share test design, field guidance and checks for false passes across Richsun, Hillstone and supplied forms. Keep company-specific examples, full-document rules and automation guidance. The case review and developer UT workflow use the same writer with their existing template identifiers.
-- Split the monolithic FR delivery flow into 1 lean end-to-end router (`xu-fr-flow`, `A`–`F` with staged stop at `qa-handoff`) plus 7 standalone stage skills (`xu-req-clarify-loop`, `xu-design-review-loop`, `xu-code-review-loop`, `xu-test-case-loop`, `xu-dev-ut-loop`, `xu-qa-acceptance`, `xu-release-landing`) backed by `xu-code-review`.
+- Split the monolithic FR delivery flow into 1 lean end-to-end router (`xu-fr-flow`, `A`–`F` with staged stop at `qa-handoff`) plus 7 standalone stage skills (`xu-req-clarify-loop`, `xu-design-review-loop`, `xu-code-review-loop`, `xu-test-case-loop`, `xu-dev-ut-loop`, `xu-qa-acceptance`, `xu-release-landing`) backed by `xu-code-review-standards`.
 - Add `xu-req-clarify-loop` (`standard` / `lite` five-redline check / `audit-only`), `xu-test-case-loop` (shift-left `pre-draft` / formal Gate C loop / `review-only` with Hillstone and Richsun formats), and explicit-only `xu-qa-acceptance` (Gate D) and `xu-release-landing` (Gates E and F).
 - Slim down `xu-dev-ut-loop` to focus on Gate C confirmed-case full-round execution, batch defect rework, retest and QA handoff, and align `xu-design-review-loop` and `xu-code-review-loop` with the split handoff boundaries and multi-source defect returns (`ut` / `qa` / `release`).
 - Extend `flow-ledger` (`schemaVersion: 1`, backward-compatible) and `scripts/validate-ledger.cjs` with Gates `D`, `E`, and `F`, external-human sign-off enforcement, special-check/residual-risk rules, pre-merge diff/authorization checks, and rollback/business-acceptance invariants; extend `scripts/check-skills-consistency.cjs` across all 8 orchestration/stage skills including explicit-invocation policy checks.

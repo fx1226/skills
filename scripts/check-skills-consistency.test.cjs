@@ -15,7 +15,7 @@ function copyRepoSubset(targetDir) {
       fs.copyFileSync(path.join(REPO_ROOT, rootFile), path.join(targetDir, rootFile));
     }
   }
-  for (const extraDir of ["c-coding-standards", "svn-code-review", "xu-code-review", "xu-write-test-case", "write_richsun_log", "note-take", "docs"]) {
+  for (const extraDir of ["c-coding-standards", "svn-code-review", "xu-code-review-standards", "xu-write-test-case", "write_richsun_log", "note-take", "docs"]) {
     const sourceDir = path.join(REPO_ROOT, extraDir);
     if (fs.existsSync(sourceDir)) {
       fs.cpSync(sourceDir, path.join(targetDir, extraDir), { recursive: true });
@@ -67,10 +67,16 @@ test("提交前审查使用独立入口和语义角色，不套用台账条款",
     assert.match(original, /轮次用尽/);
     assert.ok(!fs.existsSync(path.join(tempRoot, skill, "references", "dispatch-and-ledger.md")));
 
-    fs.writeFileSync(entry, original.replaceAll("xu-code-review", "missing-review"));
+    fs.writeFileSync(entry, original.replaceAll("`xu-code-review-standards`", "`missing-review`"));
     const { failures } = checkSkillsConsistency(tempRoot);
-    assert.ok(failures.some((item) => item.path === skill && item.message.includes("xu-code-review")));
+    assert.ok(failures.some((item) => item.code === "REVIEW_SKILL_MISSING" && item.path === skill && item.message.includes("xu-code-review-standards")));
     assert.ok(!failures.some((item) => item.path === skill && item.message.includes("flow-ledger")));
+
+    fs.writeFileSync(entry, original);
+    const standardsEntry = path.join(tempRoot, "xu-code-review-standards", "SKILL.md");
+    const standards = fs.readFileSync(standardsEntry, "utf8");
+    fs.writeFileSync(standardsEntry, standards.replace(/^name: xu-code-review-standards$/m, "name: xu-code-review"));
+    assert.ok(checkSkillsConsistency(tempRoot).failures.some((item) => item.code === "REVIEW_SKILL_NAME_MISMATCH"));
   } finally {
     fs.rmSync(tempRoot, { recursive: true, force: true });
   }

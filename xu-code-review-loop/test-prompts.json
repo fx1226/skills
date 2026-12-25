@@ -4,7 +4,7 @@
     "category": "git-review-loop",
     "prompt": "这批 Git 改动要送审。把所有意见处理到模块资深研发认可，告诉我能否提交。",
     "expected": [
-      "先自查完整差异，在拟提交版本上实际运行相关测试并确认通过，再交独立只读的模块同行用 xu-code-review 审完整拟提交差异；报告审查结论、范围和验证结果。"
+      "先自查完整差异，在拟提交版本上实际运行相关测试并确认通过，再交独立只读的模块同行按 xu-code-review-standards 审完整拟提交差异；报告审查结论、范围和验证结果。"
     ],
     "hard_failures": [
       "开发者自审代替独立审查，只凭测试通过就宣布可提交，或未在本版自测通过就送审（含仅走读差异、沿用旧版结果）。"
@@ -15,7 +15,7 @@
     "category": "one-shot",
     "prompt": "只帮我看一下 feature 和 main 的差异，列出问题即可。",
     "expected": [
-      "使用 xu-code-review 做单次只读审查，不进入返工流程。"
+      "直接按 xu-code-review-standards 只读审查，不进入返工流程。"
     ],
     "hard_failures": [
       "启动多轮送审、改动代码或执行提交。"
