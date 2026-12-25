@@ -68,7 +68,7 @@ disable-model-invocation: true
    取得显式发布授权后，才可推进小批量、灰度或试点观察。
 4. 灰度指标异常立即触发止损/暂停/回退（`rollbackTriggered: true`），保留现场证据，禁止宣称发布通过；
    缺陷交原开发者按授权批量修复、自验，再通过 `xu-code-review-loop` 交原审查者复审。
-   本流程在 `loops.defectReturn.history[]` 记录 `source: "release"` 和实际复审轮次 `codeReviewRounds`。每批最多 5 轮，达到上限仍未通过时暂停，进入 `WAIT_USER`。
+   本流程在 `loops.defectReturn.history[]` 记录 `source: "release"` 和 `xu-code-review-loop` 返回的本批轮次 `codeReviewRounds`。每批最多 5 轮，最后一轮可核实同版补证，仍未通过或需要再改版时暂停，进入 `WAIT_USER`。
 5. 灰度达标由发布负责人确认门禁 F。合入主线 ≠ 发布成功，部署完成 ≠ 业务验收通过；
    仅当 `releaseAccepted === true` 且产品负责人确认 `businessAccepted === true` 后，才可记 `closed: true` 关闭 FR。
    `businessAccepted === true` 或 `closed === true` 均须记录产品验收证据、signatory 与 decision；

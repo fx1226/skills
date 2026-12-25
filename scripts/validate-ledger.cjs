@@ -604,11 +604,12 @@ function validateLoops(ledger, errors) {
     if (!Number.isInteger(stagnationCount) || stagnationCount < 0) {
       addError(errors, "LOOP_STAGNATION_INVALID", `${basePath}.stagnationCount`, "stagnationCount must be a non-negative integer");
     } else if (stagnationCount >= 2) {
+      const progress = isCodeReview ? "substantive progress" : "blocker reduction";
       addError(
         errors,
         "LOOP_STAGNATION_REACHED",
         `${basePath}.stagnationCount`,
-        `stagnationCount (${stagnationCount}) reached stop line (>= 2 consecutive rounds without blocker reduction)`
+        `stagnationCount (${stagnationCount}) reached stop line (>= 2 consecutive rounds without ${progress})`
       );
     }
     if (!Array.isArray(loopState.openBlockers)) {

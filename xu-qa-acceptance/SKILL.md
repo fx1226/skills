@@ -59,7 +59,7 @@ disable-model-invocation: true
 
 步骤 3 固定当前 `candidateBuild`，先完成本轮可执行范围再批量回流，避免中途换版本污染证据。
 代码缺陷交原开发者按授权批量修复、自验，再通过 `xu-code-review-loop` 交原审查者复审。
-本流程在 `loops.defectReturn.history[]` 记录 `source: "qa"` 和实际复审轮次 `codeReviewRounds`。每批最多 5 轮，达到上限仍未通过时暂停，进入 `WAIT_USER`。
+本流程在 `loops.defectReturn.history[]` 记录 `source: "qa"` 和 `xu-code-review-loop` 返回的本批轮次 `codeReviewRounds`。每批最多 5 轮，最后一轮可核实同版补证，仍未通过或需要再改版时暂停，进入 `WAIT_USER`。
 复审通过、重建并由 `xu-dev-ut-loop` 复测后刷新 `candidateBuild`，旧 QA 证据按失效规则重估。
 用例缺陷转 `xu-test-case-loop`；需求或设计歧义回对应上游；环境或数据阻塞在恢复条件后补测。
 

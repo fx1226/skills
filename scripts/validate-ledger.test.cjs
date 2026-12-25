@@ -636,7 +636,16 @@ test("UT 缺陷回流外环熔断、affectedScope 核验与停滞计数校验", 
   stagnant.loops.design.stagnationCount = 2;
   const stagnantRes = validateLedger(stagnant, { gate: "B" });
   assert.equal(stagnantRes.ok, false);
-  assert.ok(stagnantRes.errors.some((item) => item.code === "LOOP_STAGNATION_REACHED"));
+  assert.ok(stagnantRes.errors.some((item) => item.code === "LOOP_STAGNATION_REACHED" && item.message.includes("without blocker reduction")));
+});
+
+test("代码审查连续两轮无实质进展时停止，阻塞数量不是唯一依据", () => {
+  const ledger = makeStandardLedger();
+  ledger.loops.code.validRounds = 3;
+  ledger.loops.code.stagnationCount = 2;
+  const result = validateLedger(ledger, { gate: "ut-entry" });
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.some((item) => item.code === "LOOP_STAGNATION_REACHED" && item.message.includes("without substantive progress")));
 });
 
 test("qa-handoff 拦截未通过必测项宣称完成或越权宣称 QA 通过", () => {

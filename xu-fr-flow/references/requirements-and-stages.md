@@ -80,9 +80,10 @@
   重新验收须完整新决定。decision 是结构化一致性校验，不是密码学签名，证据仍须可外部核对。
 - 只读角色为 `enforced` 或 `verified-zero-write`，非只读角色为 `na`；降级须记录批准与一致的前后指纹。
 - 门禁状态：`pending`、`confirmed`、`waived`、`invalidated`。
-- 代码审查 `loops.code.maxRounds` 默认 5，只可调低。各项目按正式结论计轮，同批改版或补证不重置，状态卡记 `code 0/5`。上次审查通过结案后，正式回流的新缺陷批次独立计轮，保留历史并遵守外环限制。其他内环 `maxRounds` 为 `1–20`；`stagnationCount >= 2` 须停止汇报。
+- 代码审查 `loops.code.maxRounds` 默认 5，只可调低。各项目的 `validRounds` 从 `code 0/5` 起，首次正式送审计 1 轮。相对上次送审的交付内容有变并重送才加一轮。同版补证、复核重判或多人审查均不加轮。前批审查通过结案且应做的复测完成后，正式回流的新缺陷批次独立计轮，保留历史并遵守外环限制。
+- `loops.code.stagnationCount` 从首审之后按相邻轮次比较。解决根因、降低实质风险或补齐关键证据时归零，否则加一。同版往返不重复累计。其他内环 `maxRounds` 为 `1–20`。各内环 `stagnationCount >= 2` 时停止并汇报。
 - 外环 `maxCycles` 默认 2，可设 `1–10`；UT 批次须 `fullRoundCompleted: true` 后才允许批量回流，`source` 记 `ut`／`qa`／`release`。
-  批次刚发起记 `active`，复审及复测证据齐全后记 `completed`；本流程按 `xu-code-review-loop` 返回的实际复审结论记录 `codeReviewRounds`（单批 1–5）。
+  批次刚发起记 `active`，复审及复测证据齐全后记 `completed`。`codeReviewRounds` 取 `xu-code-review-loop` 返回的本批正式送审轮次（单批 1–5），同版补证后更新结论仍属本轮。
 - 门禁 D／E／F 分别绑定 `candidateBuild`、`candidateBuild + mergeAuthorized`、`releaseVersion`；E／F 还依赖前序门禁链。
 - `scripts/validate-ledger.cjs` 全量门禁：`A | B | AB | ut-entry | C | qa-handoff | D | E | F`。
 

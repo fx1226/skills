@@ -51,10 +51,12 @@ Each ledger-managed standalone stage (`xu-req-clarify-loop`, `xu-design-review-l
 
 Any agent can apply `$xu-code-review-standards` directly to code or changes. For example, `请按 $xu-code-review-standards 只审查当前文件的边界条件，说明问题位置、影响和修改建议。`
 
-Use `xu-code-review-loop` to coordinate independent
-module reviews and follow up on findings. The developer tests each proposed version before review.
-Each project gets up to five rounds. The skill reports the review outcome and, when requested, whether
-the changes are ready to commit. It never commits or pushes.
+Use `xu-code-review-loop` to coordinate independent module reviews. The developer tests each proposed
+version, collects feedback across modules and addresses related issues together. Each reviewer verifies
+closure of their blockers. A reasoned response closes a non-blocking suggestion.
+Each project gets up to five rounds per batch. The first submission counts as one round. Only resubmitting
+changed content adds a round. The skill reports revisions and same-version evidence exchanges separately,
+along with the review outcome and, when requested, readiness to commit. It never commits or pushes.
 
 High-risk downstream landing skills (`xu-qa-acceptance`, `xu-release-landing`) and the top-level router (`xu-fr-flow`) set `disable-model-invocation: true` so they only run on explicit user invocation.
 
