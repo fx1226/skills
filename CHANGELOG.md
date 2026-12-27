@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `xu-subagent-router` for cross-harness subagent model and reasoning effort selection, with task-based recommendations and a shared model reference.
+
 - Rename `xu-code-review` to `xu-code-review-standards`. The standard covers review scope, depth, evidence and reporting. Assignments and review rounds remain with the calling workflow.
 
 - Rename `xu-dev-review-loop` to `xu-code-review-loop`. Route each affected project and module to its own review owner. Each owner reports findings together with locations and closure criteria for blockers. The developer batches fixes across modules and replies to each suggestion. Original reviewers verify their blockers. Each project gets up to five rounds per batch, counting the first submission and each changed version resubmitted. Same-version evidence exchanges stay in the current round. Re-review follows impact and pauses after two consecutive rounds without substantive progress. The workflow reports readiness and never commits or pushes.

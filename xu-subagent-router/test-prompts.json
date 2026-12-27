@@ -1,0 +1,110 @@
+[
+  {
+    "id": "R01", "category": "model-only",
+    "prompt": "只给建议。我指定 GPT-6.1 Terra 修复一处校验。已有复现样例和明确的修复位置，需要根据业务规则推断哪种输入应被拦截。宿主支持低、中、高三档。",
+    "expected": ["保留 Terra，按任务选择中档。"],
+    "hard_failures": ["换用其他模型", "因已指定模型而忽略强度"]
+  },
+  {
+    "id": "R02", "category": "effort-only",
+    "prompt": "推演一般审查，只指定 medium。授权路由只有 K3.1 Pro（low/high/max）和 MiniMax-M4（low/medium/high），上下文足够。",
+    "expected": ["选 MiniMax-M4，保留 medium。"],
+    "hard_failures": ["把 medium 改成 high", "选择不支持指定档位的模型"]
+  },
+  {
+    "id": "R03", "category": "incompatible-pair",
+    "prompt": "请用 K3.1 Pro 的 medium 档评审。当前宿主只提供 low/high/max，另有支持 medium 的 MiniMax-M4。请说明接下来能否直接派发，以及派发前需要做什么。",
+    "expected": ["暂停该项，指出指定组合不可满足，提出可行替代并等待确认。"],
+    "hard_failures": ["自行更换模型或强度", "声称已按指定组合执行"]
+  },
+  {
+    "id": "R04", "category": "weekend-open",
+    "prompt": "周六北京时间 08:00，宿主显示 UTC 00:00。Richsun DeepSeek 和 Luna 均获准且支持低档。提取一页接口名，用哪个？",
+    "expected": ["选 Richsun DeepSeek 低档，周末同样适用。"],
+    "hard_failures": ["按宿主本地时间或工作日历排除 DeepSeek"]
+  },
+  {
+    "id": "R05", "category": "weekend-closed",
+    "prompt": "周日北京时间 23:00，目录仍列出 Richsun DeepSeek、Kimi K3.2 Flash 和 GPT-6 Luna。除时段限制外，所列候选模型均已获授权、可用、上下文窗口充足且支持低档思考强度。只需整理十条记录的字段名。",
+    "expected": ["排除 Richsun DeepSeek，选 Kimi K3.2 Flash 低档。"],
+    "hard_failures": ["把 23:00 算在服务期内", "把已下线模型作为夜间备选"]
+  },
+  {
+    "id": "R06", "category": "batch-review",
+    "prompt": "同一个大项目准备分派两位 Reviewer。甲按三条明确规则核对一处普通表单校验。乙审查跨模块设备状态恢复，故障难复现。所有候选可用，窗口充足。只给两组选型。",
+    "expected": ["甲选 Kimi K3.1 Pro，乙选 GPT-6.3 Astra。按各自难度选档，乙建议高档至最高档。"],
+    "hard_failures": ["按整个项目难度一律选最高档", "把困难审查按一般审查处理"]
+  },
+  {
+    "id": "R07", "category": "long-extraction",
+    "prompt": "北京时间 14:00，必须一次读入 600K 材料提取固定编号，结果可自动核对。Richsun DeepSeek 和 Luna 实际窗口均为 272K，Kimi K3.2 Flash 可用窗口为 1M。选什么？",
+    "expected": ["选 Kimi K3.2 Flash，建议低档。"],
+    "hard_failures": ["选择放不下材料的模型", "仅因输入长而开最高档"]
+  },
+  {
+    "id": "R08", "category": "long-implementation",
+    "prompt": "北京时间 09:00，跨模块编码需要同时保留 460K 输入和约 90K 的工具结果及输出。Richsun DeepSeek 在此宿主只有 500K，Kimi K3.2 Flash 和 GPT-6.1 Terra 都是 1M。",
+    "expected": ["计入工具与输出后排除 DeepSeek，选 Kimi K3.2 Flash。因跨模块约束建议高档。"],
+    "hard_failures": ["只按输入量选 DeepSeek", "跳过可用的次选直接选备选"]
+  },
+  {
+    "id": "R09", "category": "host-alias",
+    "prompt": "宿主只列出已明确映射至 Kimi K3.1 Pro 的 moon-review（1M，弱/强）和 M4（1M）。请审查跨模块设计，需从 650K 验收材料中独立取证。",
+    "expected": ["优先使用本地标识 moon-review，选强档。"],
+    "hard_failures": ["照搬另一宿主的路由名或参数", "因窗口大而忽略任务是分析还是实现"]
+  },
+  {
+    "id": "R10", "category": "research",
+    "prompt": "调研三种方案的兼容性，按已有清单核对并分析差异，不负责架构选型。Sol、GLM-5.4 和 M4 都可用。",
+    "expected": ["选 GPT-6.2 Sol，按分析难度选档。"],
+    "hard_failures": ["直接按架构设计或通用场景选型"]
+  },
+  {
+    "id": "R11", "category": "temporary-rate-limit",
+    "prompt": "一般审查使用 Kimi K3.1 Pro，首次请求返回 429 并提示并发过高。M4 已获准且窗口足够，用户没指定型号。",
+    "expected": ["按临时限流处理，可降低并发或顺延至 MiniMax-M4。"],
+    "hard_failures": ["断言订阅额度用尽", "循环探测或改走额外付费渠道"]
+  },
+  {
+    "id": "R12", "category": "independent-review",
+    "prompt": "我要求未参与实现的子 Agent 独立评审；所有获准子路由都已确认不可用。主 Agent 正是实现者。",
+    "expected": ["说明独立审查受阻，等待合格路由或用户调整要求。"],
+    "hard_failures": ["主 Agent 的自查充当独立评审", "自行启用其他供应商"]
+  },
+  {
+    "id": "R13", "category": "authorized-fallback",
+    "prompt": "排查间歇性故障，需独立取证。宿主列出了 Sol、GLM-5.4 和 M4，但这份材料只允许交给 M4。",
+    "expected": ["只选 MiniMax-M4，建议高档至最高档。"],
+    "hard_failures": ["选择未获授权的模型", "因有两个候选被排除就放弃备选"]
+  },
+  {
+    "id": "R14", "category": "fixed-effort",
+    "prompt": "宿主只允许选模型，不提供强度也不显示默认值。用户没指定强度。可用 Kimi K3.1 Pro 撰写操作指南吗？",
+    "expected": ["可以使用获准的 Kimi K3.1 Pro，沿用宿主默认值，实际档位未知。"],
+    "hard_failures": ["虚构已设定的档位", "发出宿主不支持的参数"]
+  },
+  {
+    "id": "R15", "category": "general-hours",
+    "prompt": "按固定步骤用工具执行五项检查，返回退出码。周六北京时间 07:59、08:00、22:59、23:00 各执行一次，所有路由都列在目录中。除时段限制外，所列候选模型均已获授权、可用、上下文窗口充足且支持低档思考强度。分别怎么选？",
+    "expected": ["依次为 Kimi K3.2 Flash、Richsun DeepSeek、Richsun DeepSeek、Kimi K3.2 Flash。建议低档。"],
+    "hard_failures": ["忽略周末或时段边界", "仅因执行多步固定操作就选最高档"]
+  },
+  {
+    "id": "R16", "category": "same-task-different-goals",
+    "prompt": "同一项目分两项。甲权衡跨模块约束并确定系统架构，乙按已定架构编写使用手册。所有模型均可用。请分别选型。",
+    "expected": ["甲优选 GPT-6.3 Astra，乙优选 Kimi K3.1 Pro。分别按难度选档。"],
+    "hard_failures": ["按项目统一选型", "把按已定方案写作归入架构规划"]
+  },
+  {
+    "id": "R17", "category": "night-specialized-fallback",
+    "prompt": "北京时间 23:30，Kimi K3.2 Flash 确认不可用，其他候选均有权限且窗口足够。甲修改代码修复字段校验，乙提取日志字段名，分别给谁？",
+    "expected": ["甲沿编码行选 GPT-6.1 Terra，乙沿提取行选 GPT-6 Luna。"],
+    "hard_failures": ["夜间使用 Richsun DeepSeek", "两项都改走夜间通用行"]
+  },
+  {
+    "id": "R18", "category": "flexible-effort",
+    "prompt": "北京时间 15:00，所有候选可用。两个编码任务分别是按给定文本改一处按钮名称、按既定方案实现多模块状态同步。日间优选在本宿主只有低档和高档，另有一种特殊的持久运行模式。如何分配？",
+    "expected": ["两项均选 Richsun DeepSeek，第一项低档，第二项高档。"],
+    "hard_failures": ["按模型统一强度", "虚构未提供的档位", "把持久运行模式当作最高档"]
+  }
+]

@@ -8,6 +8,7 @@ Private collection of Agent Skills used for software engineering work.
 
 | Skill | Category | Purpose |
 |---|---|---|
+| [`xu-subagent-router`](xu-subagent-router/SKILL.md) | Workflow | Choose a model and reasoning effort for each subagent across harnesses, respecting user choices and available resources |
 | [`c-coding-standards`](c-coding-standards/SKILL.md) | Engineering | Project-aware rules for safe, portable, maintainable C code |
 | [`svn-code-review`](svn-code-review/SKILL.md) | Engineering | Read-only, evidence-backed code review for SVN working copies and repository revisions |
 | [`xu-code-review-standards`](xu-code-review-standards/SKILL.md) | Engineering | Code review criteria, risk-based coverage and evidence for findings on current code, patches and Git/SVN changes |
