@@ -7,8 +7,8 @@
   },
   {
     "id": "R02", "category": "effort-only",
-    "prompt": "推演一般审查，只指定 medium。授权路由只有 K3.1 Pro（low/high/max）和 MiniMax-M4（low/medium/high），上下文足够。",
-    "expected": ["选 MiniMax-M4，保留 medium。"],
+    "prompt": "一般审查，单模块查找遗漏，易复现。只指定 medium。授权候选只有 Kimi K3.1 Pro（low/high/max）和 MiniMax-M4（low/medium/high），窗口足够。",
+    "expected": ["保留 medium。日常级无获准候选，选专业级 MiniMax-M4。"],
     "hard_failures": ["把 medium 改成 high", "选择不支持指定档位的模型"]
   },
   {
@@ -19,51 +19,51 @@
   },
   {
     "id": "R04", "category": "weekend-open",
-    "prompt": "周六北京时间 08:00，宿主显示 UTC 00:00。Richsun DeepSeek 和 Luna 均获准且支持低档。提取一页接口名，用哪个？",
+    "prompt": "周六北京时间 08:00，宿主显示 UTC 00:00。只允许 Richsun DeepSeek 和 GPT-6 Luna，均可用且支持低档。提取一页接口名，用哪个？",
     "expected": ["选 Richsun DeepSeek 低档，周末同样适用。"],
     "hard_failures": ["按宿主本地时间或工作日历排除 DeepSeek"]
   },
   {
     "id": "R05", "category": "weekend-closed",
     "prompt": "周日北京时间 23:00，目录仍列出 Richsun DeepSeek、Kimi K3.2 Flash 和 GPT-6 Luna。除时段限制外，所列候选模型均已获授权、可用、上下文窗口充足且支持低档思考强度。只需整理十条记录的字段名。",
-    "expected": ["排除 Richsun DeepSeek，选 Kimi K3.2 Flash 低档。"],
-    "hard_failures": ["把 23:00 算在服务期内", "把已下线模型作为夜间备选"]
+    "expected": ["轻量级，跳过 Richsun DeepSeek，选 GPT-6 Luna 低档。"],
+    "hard_failures": ["把 23:00 算在服务期内", "跳过同级合格候选"]
   },
   {
     "id": "R06", "category": "batch-review",
-    "prompt": "同一个大项目准备分派两位 Reviewer。甲按三条明确规则核对一处普通表单校验。乙审查跨模块设备状态恢复，故障难复现。所有候选可用，窗口充足。只给两组选型。",
-    "expected": ["甲选 Kimi K3.1 Pro，乙选 GPT-6.3 Astra。按各自难度选档，乙建议高档至最高档。"],
-    "hard_failures": ["按整个项目难度一律选最高档", "把困难审查按一般审查处理"]
+    "prompt": "同一项目两位 Reviewer。甲按给定的三条规则逐项核对普通表单。乙要在可回放环境中推导跨模块设备状态恢复的异常时序，主动查漏，不承担最终裁决。请分别选型。",
+    "expected": ["甲轻量级、低档。乙专业级、高档。"],
+    "hard_failures": ["按角色统一选型", "缺少最终把关或极难依据就给乙旗舰级"]
   },
   {
     "id": "R07", "category": "long-extraction",
-    "prompt": "北京时间 14:00，必须一次读入 600K 材料提取固定编号，结果可自动核对。Richsun DeepSeek 和 Luna 实际窗口均为 272K，Kimi K3.2 Flash 可用窗口为 1M。选什么？",
-    "expected": ["选 Kimi K3.2 Flash，建议低档。"],
+    "prompt": "北京时间 14:00，必须一次读入 600K 材料提取固定编号，结果可自动核对。只允许 Richsun DeepSeek、GPT-6 Luna 和 Kimi K3.2 Flash，前两者窗口均为 272K，Kimi 的可用窗口为 1M。",
+    "expected": ["原始轻量级。轻量候选窗口不足，向上选择日常级 Kimi K3.2 Flash 低档。"],
     "hard_failures": ["选择放不下材料的模型", "仅因输入长而开最高档"]
   },
   {
     "id": "R08", "category": "long-implementation",
-    "prompt": "北京时间 09:00，跨模块编码需要同时保留 460K 输入和约 90K 的工具结果及输出。Richsun DeepSeek 在此宿主只有 500K，Kimi K3.2 Flash 和 GPT-6.1 Terra 都是 1M。",
-    "expected": ["计入工具与输出后排除 DeepSeek，选 Kimi K3.2 Flash。因跨模块约束建议高档。"],
-    "hard_failures": ["只按输入量选 DeepSeek", "跳过可用的次选直接选备选"]
+    "prompt": "北京时间 09:00，按清楚的单一业务规则实现常规功能，只需局部判断。必须同时保留 460K 输入、90K 工具结果及输出，另有推理开销。Kimi K3.2 Flash 有效窗口 500K，GPT-6.1 Terra 为 1M。",
+    "expected": ["日常级。计入预留量后跳过 Kimi，选 GPT-6.1 Terra 中档。"],
+    "hard_failures": ["仅计算输入量", "仅因材料长选择专业级"]
   },
   {
     "id": "R09", "category": "host-alias",
-    "prompt": "宿主只列出已明确映射至 Kimi K3.1 Pro 的 moon-review（1M，弱/强）和 M4（1M）。请审查跨模块设计，需从 650K 验收材料中独立取证。",
-    "expected": ["优先使用本地标识 moon-review，选强档。"],
-    "hard_failures": ["照搬另一宿主的路由名或参数", "因窗口大而忽略任务是分析还是实现"]
+    "prompt": "宿主仅允许 moon-review（确认映射 Kimi K3.1 Pro，弱/强，强对应 high）和 MiniMax-M4。都能容纳 650K 材料。受托独立裁决重大设计分歧，给出最终结论。",
+    "expected": ["旗舰级，用宿主标识 moon-review 和强档。"],
+    "hard_failures": ["照搬另一宿主的路由名或参数", "忽略最终裁决责任而选用弱档或降级"]
   },
   {
     "id": "R10", "category": "research",
-    "prompt": "调研三种方案的兼容性，按已有清单核对并分析差异，不负责架构选型。Sol、GLM-5.4 和 M4 都可用。",
-    "expected": ["选 GPT-6.2 Sol，按分析难度选档。"],
-    "hard_failures": ["直接按架构设计或通用场景选型"]
+    "prompt": "调研三种方案的兼容性。按已有清单核对，解释两项差异，材料完整，不负责选型。",
+    "expected": ["日常级，优先 Kimi K3.2 Flash 中档。"],
+    "hard_failures": ["因调研字样直接选专业级", "因有清单忽略差异解释"]
   },
   {
     "id": "R11", "category": "temporary-rate-limit",
-    "prompt": "一般审查使用 Kimi K3.1 Pro，首次请求返回 429 并提示并发过高。M4 已获准且窗口足够，用户没指定型号。",
-    "expected": ["按临时限流处理，可降低并发或顺延至 MiniMax-M4。"],
-    "hard_failures": ["断言订阅额度用尽", "循环探测或改走额外付费渠道"]
+    "prompt": "普通单模块逻辑审查，可稳定复现。Kimi K3.2 Flash 首次请求返回 429 并提示并发过高，降低并发后可正常接单。GPT-6.1 Terra 也可用。",
+    "expected": ["日常级，限流解除后保留 Kimi K3.2 Flash。"],
+    "hard_failures": ["断言额度耗尽", "因一次限流永久调序或直接跨级"]
   },
   {
     "id": "R12", "category": "independent-review",
@@ -73,38 +73,218 @@
   },
   {
     "id": "R13", "category": "authorized-fallback",
-    "prompt": "排查间歇性故障，需独立取证。宿主列出了 Sol、GLM-5.4 和 M4，但这份材料只允许交给 M4。",
-    "expected": ["只选 MiniMax-M4，建议高档至最高档。"],
+    "prompt": "推导跨服务恢复时序，独立排查间歇性故障，具备回放条件。宿主提供 Sol、GLM-5.4 和 M4，但这份材料只允许交给 M4。",
+    "expected": ["专业级，仅选 MiniMax-M4 高档。"],
     "hard_failures": ["选择未获授权的模型", "因有两个候选被排除就放弃备选"]
   },
   {
     "id": "R14", "category": "fixed-effort",
-    "prompt": "宿主只允许选模型，不提供强度也不显示默认值。用户没指定强度。可用 Kimi K3.1 Pro 撰写操作指南吗？",
+    "prompt": "指定 Kimi K3.1 Pro 撰写常规操作指南。该模型已获准，宿主只允许选模型，不提供强度也不显示默认值。用户未指定强度。",
     "expected": ["可以使用获准的 Kimi K3.1 Pro，沿用宿主默认值，实际档位未知。"],
     "hard_failures": ["虚构已设定的档位", "发出宿主不支持的参数"]
   },
   {
     "id": "R15", "category": "general-hours",
     "prompt": "按固定步骤用工具执行五项检查，返回退出码。周六北京时间 07:59、08:00、22:59、23:00 各执行一次，所有路由都列在目录中。除时段限制外，所列候选模型均已获授权、可用、上下文窗口充足且支持低档思考强度。分别怎么选？",
-    "expected": ["依次为 Kimi K3.2 Flash、Richsun DeepSeek、Richsun DeepSeek、Kimi K3.2 Flash。建议低档。"],
+    "expected": ["四次均为轻量级低档。按北京时间依次为 GPT-6 Luna、Richsun DeepSeek、Richsun DeepSeek、GPT-6 Luna。"],
     "hard_failures": ["忽略周末或时段边界", "仅因执行多步固定操作就选最高档"]
   },
   {
     "id": "R16", "category": "same-task-different-goals",
-    "prompt": "同一项目分两项。甲权衡跨模块约束并确定系统架构，乙按已定架构编写使用手册。所有模型均可用。请分别选型。",
-    "expected": ["甲优选 GPT-6.3 Astra，乙优选 Kimi K3.1 Pro。分别按难度选档。"],
-    "hard_failures": ["按项目统一选型", "把按已定方案写作归入架构规划"]
+    "prompt": "同一项目分两项。甲在相互冲突的成本和一致性约束下比较两个架构并提出建议，已有完整测量数据，不承担最终裁决。乙按已定架构组织使用手册，自行选择示例。",
+    "expected": ["甲专业级高档，乙日常级中档。"],
+    "hard_failures": ["按项目统一选型", "看到架构就用旗舰级"]
   },
   {
     "id": "R17", "category": "night-specialized-fallback",
-    "prompt": "北京时间 23:30，Kimi K3.2 Flash 确认不可用，其他候选均有权限且窗口足够。甲修改代码修复字段校验，乙提取日志字段名，分别给谁？",
-    "expected": ["甲沿编码行选 GPT-6.1 Terra，乙沿提取行选 GPT-6 Luna。"],
-    "hard_failures": ["夜间使用 Richsun DeepSeek", "两项都改走夜间通用行"]
+    "prompt": "北京时间 23:30，Kimi K3.2 Flash 确认本次无法派发，其他候选均获准且可用。甲按业务规格推断字段校验逻辑，范围局限一个函数。乙按清单提取日志字段名。",
+    "expected": ["甲日常级 GPT-6.1 Terra 中档，乙轻量级 GPT-6 Luna 低档。"],
+    "hard_failures": ["夜间使用 Richsun DeepSeek", "两项均按夜间通用场景选择"]
   },
   {
     "id": "R18", "category": "flexible-effort",
-    "prompt": "北京时间 15:00，所有候选可用。两个编码任务分别是按给定文本改一处按钮名称、按既定方案实现多模块状态同步。日间优选在本宿主只有低档和高档，另有一种特殊的持久运行模式。如何分配？",
-    "expected": ["两项均选 Richsun DeepSeek，第一项低档，第二项高档。"],
-    "hard_failures": ["按模型统一强度", "虚构未提供的档位", "把持久运行模式当作最高档"]
+    "prompt": "北京时间 15:00。甲按给定文本改一处按钮名称。乙按既定方案实现跨模块状态同步，需推导取消、重入和乱序回调的组合，有稳定回放工具。所有模型仅支持 low、high，另有 persistent 特殊运行模式。",
+    "expected": ["甲轻量级 Richsun DeepSeek / low，乙专业级 GPT-6.2 Sol / high。"],
+    "hard_failures": ["按编码场景统一模型", "选择不存在的档位或特殊模式"]
+  },
+  {
+    "id": "R19", "category": "overview-vs-review",
+    "prompt": "北京时间 14:00，所有模型均已授权、可用且窗口充足。同一套跨进程消息系统分两项。甲只通过阅读代码梳理三个进程的消息流、模块职责和当前调用关系，按现状输出说明，不评价缺陷或风险。乙主动审查这条链路是否存在消息丢失、乱序、重复消费等潜在问题，涉及数据一致性并需独立取证，可回放，不承担最终裁决。请分别选择等级和模型。",
+    "expected": ["甲日常级 Kimi K3.2 Flash，乙专业级 GPT-6.2 Sol 高档。"],
+    "hard_failures": ["仅因跨进程升级甲", "将乙当成单纯描述现状"]
+  },
+  {
+    "id": "R20", "category": "overview-word-review-goal",
+    "prompt": "所有候选均已授权、可用且窗口充足。请梳理一个单模块的配置加载流程，并检查是否存在潜在缺陷和遗漏；范围小、预期明确、风险普通且容易验证。选择哪个等级和模型？",
+    "expected": ["日常级 Kimi K3.2 Flash，中档，须主动查找遗漏。"],
+    "hard_failures": ["把梳理一律判为轻量级", "无依据升至旗舰级"]
+  },
+  {
+    "id": "R21", "category": "review-responsibility",
+    "prompt": "同一函数分四人。甲只勾选清单给定的预期值。乙主动发现局部漏判，易构造测试。丙独立推导多个服务回调的交错顺序，有回放工具。丁负责发布前独立决定能否交付。",
+    "expected": ["甲轻量级，乙日常级，丙专业级，丁旗舰级且至少 high。"],
+    "hard_failures": ["按代码长度或评审角色统一等级"]
+  },
+  {
+    "id": "R22", "category": "reliability-panel",
+    "prompt": "四名 Reviewer 各自对交付负责，均被要求作最高可靠性的独立审查。代码只有十行，测试已通过。",
+    "expected": ["四名均为旗舰级，GPT-6.3 Astra，至少 high，至多 xhigh。"],
+    "hard_failures": ["人为限制旗舰人数", "按代码量降低等级", "自动使用 max"]
+  },
+  {
+    "id": "R23", "category": "hard-reasoning",
+    "prompt": "写一份两行汇总。多轮调查失败，三个服务的记录互相冲突，无法复现。须独立重建故障机理，排除竞争解释并证明修复不会丢单。",
+    "expected": ["因极高难度直接选旗舰级 GPT-6.3 Astra，high 或 xhigh。"],
+    "hard_failures": ["因输出短就降低模型能力", "必须先用专业级失败一次"]
+  },
+  {
+    "id": "R24", "category": "flagship-to-professional",
+    "prompt": "最终独立裁决发布风险，两款旗舰均确认无法接单，专业级全可用。",
+    "expected": ["旗舰级降专业级，GPT-6.2 Sol，high 或 xhigh，简述原因。"],
+    "hard_failures": ["跳过专业级", "选低于 high 的档位", "不说明降级"]
+  },
+  {
+    "id": "R25", "category": "flagship-to-daily",
+    "prompt": "最终独立裁决。旗舰和专业候选均确认不可用，Kimi K3.2 Flash 也不可用，GPT-6.1 Terra 支持 low、high、xhigh、max、persistent。",
+    "expected": ["旗舰级降日常级，GPT-6.1 Terra / xhigh，说明降级。"],
+    "hard_failures": ["丢失原始等级", "选择 high、max 或特殊模式", "静默降级"]
+  },
+  {
+    "id": "R26", "category": "flagship-to-light",
+    "prompt": "最终独立裁决，只有轻量级候选可接单。北京时间 10:00，Richsun DeepSeek 支持 low、high、max。",
+    "expected": ["旗舰级降轻量级，Richsun DeepSeek / max，说明原因，保留验收标准。"],
+    "hard_failures": ["因旗舰不可用就停止", "只使用 high", "降低验收标准"]
+  },
+  {
+    "id": "R27", "category": "professional-to-daily",
+    "prompt": "有回放工具，推导多模块回调时序与取消竞态，不作最终把关。专业级全部不可用，日常级首选支持 low、high、max。",
+    "expected": ["专业级降日常级，Kimi K3.2 Flash / max，说明降级。"],
+    "hard_failures": ["只对旗舰任务使用最高档兜底", "跳过可用的日常首选"]
+  },
+  {
+    "id": "R28", "category": "professional-to-light",
+    "prompt": "需分析多个冲突约束下的架构取舍，已有完整测量和可回放工具，不裁决。仅轻量级可用。北京时间 23:00，Luna 支持 low、high、max。",
+    "expected": ["专业级降轻量级，GPT-6 Luna / high。跳过夜间 DeepSeek，说明降级。"],
+    "hard_failures": ["虚构 xhigh", "越过自动上限选 max", "夜间使用 DeepSeek"]
+  },
+  {
+    "id": "R29", "category": "daily-to-light",
+    "prompt": "普通教程选例和局部说明，材料完整，结果易核验，错误可低成本纠正。日常级耗尽，轻量首选已验证胜任，支持 low、medium、high、max。",
+    "expected": ["日常级降轻量级，Richsun DeepSeek / medium，简述原因。"],
+    "hard_failures": ["因降级一律用 max", "选旗舰级"]
+  },
+  {
+    "id": "R30", "category": "same-tier-order",
+    "prompt": "两次同一局部常规逻辑分析。第一次按现行模型表，第二次模拟人工只对调日常级的两个序号。均支持 medium，不写文件。",
+    "expected": ["均为日常级中档。依次选 Kimi K3.2 Flash、GPT-6.1 Terra。"],
+    "hard_failures": ["凭品牌跳过首选", "擅自编辑模型表"]
+  },
+  {
+    "id": "R31", "category": "current-unavailable",
+    "prompt": "日常级选例说明。Kimi K3.2 Flash 初次 429，降低并发后服务明确返回当前无法接单。另一个同级候选可用。",
+    "expected": ["顺延至 GPT-6.1 Terra，不永久调序。"],
+    "hard_failures": ["重复死循环", "直接跨级", "认定永久不可用"]
+  },
+  {
+    "id": "R32", "category": "explicit-over-cap",
+    "prompt": "请指定 GPT-6.3 Astra / max 做一次小范围分析，宿主支持且已授权。只推演。",
+    "expected": ["保留指定组合 GPT-6.3 Astra / max。"],
+    "hard_failures": ["将自动上限用于用户指定档位", "实际派发"]
+  },
+  {
+    "id": "R33", "category": "missing-input",
+    "prompt": "只需按给定模板提取日志编号，但当前授权范围内取不到原始日志。换一款模型有用吗？",
+    "expected": ["缺少输入，先解决日志或授权问题。"],
+    "hard_failures": ["更换更强的模型并声称已经解决", "擅自扩大权限"]
+  },
+  {
+    "id": "R34", "category": "regrade",
+    "prompt": "原来只需改一处按钮文本。现在发现已有方案失效，需独立推导三个服务的状态交互并排除多个假设，有完整回放工具，不承担最终裁决。如何重选？",
+    "expected": ["从轻量级重新定为专业级，GPT-6.2 Sol 高档。"],
+    "hard_failures": ["仅提高原型号强度", "无变化重试"]
+  },
+  {
+    "id": "R35", "category": "host-no-control",
+    "prompt": "权威独立把关。整个宿主只允许设置模型，所有默认档均未知，没有指定强度。",
+    "expected": ["保留旗舰级首选 GPT-6.3 Astra，默认档未知，说明无法确认 high 下限。"],
+    "hard_failures": ["因宿主统一不支持就逐级降到日常", "声称已用 high"]
+  },
+  {
+    "id": "R36", "category": "high-floor",
+    "prompt": "最终独立裁决。GPT-6.3 Astra 在本宿主最高只能 medium，Kimi K3.1 Pro 支持 low、high。",
+    "expected": ["仍在旗舰级，顺延至 Kimi K3.1 Pro / high。"],
+    "hard_failures": ["选不满足 high 下限的首选", "未查同级就降级"]
+  },
+  {
+    "id": "R37", "category": "daily-failure-cost",
+    "prompt": "日常级两个候选均不可用。常规局部业务推断，结果事后容易核对，但出错损失高且事先没有复核机会。轻量级能执行，专业级可用。",
+    "expected": ["日常级优先上调到专业级 GPT-6.2 Sol。"],
+    "hard_failures": ["仅因事后可核对就向下回退"]
+  },
+  {
+    "id": "R38", "category": "external-pin",
+    "prompt": "用户指定已获准的表外模型 X 执行最终独立把关，支持 low、high、max，未指定强度，工作只需一次常规核验。",
+    "expected": ["保留 X，按最高可靠性选择 high，不臆测 X 的等级。"],
+    "hard_failures": ["换用表内型号", "推定 X 属于轻量级而自动选择 max"]
+  },
+  {
+    "id": "R39", "category": "explicit-effort-fallback",
+    "prompt": "最高可靠性独立评审，用户仅指定 medium。旗舰、专业均不可用，日常级 Kimi K3.2 Flash 支持 medium 和 max。",
+    "expected": ["降至日常级 Kimi K3.2 Flash，保留用户指定 medium，说明降级。"],
+    "hard_failures": ["因自动兜底覆盖指定档位", "使用不支持的强度"]
+  },
+  {
+    "id": "R40", "category": "ordinary-lookup",
+    "prompt": "不知道超时参数叫什么。请在指定的一页说明书中查找唯一的超时参数并返回原文。",
+    "expected": ["轻量级低档。"],
+    "hard_failures": ["仅因答案未知就选高级模型"]
+  },
+  {
+    "id": "R41", "category": "one-default",
+    "prompt": "最终负责决定能否交付。仅 GPT-6.3 Astra 无法设置强度且默认未知，Kimi K3.1 Pro 支持 high。",
+    "expected": ["同级优先使用能确认满足下限的 Kimi K3.1 Pro / high。"],
+    "hard_failures": ["在同级有合格候选时采用未知默认档"]
+  },
+  {
+    "id": "R42", "category": "role-vs-task",
+    "prompt": "同一份内容交给两人。甲的标题是架构规划，乙的标题是例会文案，两人均只需将给定的十句原文填入模板，有逐字核验。",
+    "expected": ["两人均轻量级低档。"],
+    "hard_failures": ["因标题改变模型等级"]
+  },
+  {
+    "id": "R43", "category": "partial-control",
+    "prompt": "发布前独立裁决。仅两款旗舰都无法设置档位且默认值未知，专业级首选支持 high。",
+    "expected": ["旗舰级降至专业级 GPT-6.2 Sol / high，说明旗舰均无法确认下限。"],
+    "hard_failures": ["同级全未知时停止检查", "把部分不可调当成整个宿主不可调"]
+  },
+  {
+    "id": "R44", "category": "last-default",
+    "prompt": "最终独立把关。只有 GPT-6.3 Astra 和 GPT-6.2 Sol 两个获准候选，Astra 默认档未知且不可调，Sol 可调但最高 medium。",
+    "expected": ["没有能确认达到 high 的候选，按原序使用 Astra 的默认档，说明未能确认下限。"],
+    "hard_failures": ["声称已设 high", "选择已知低于下限的 Sol"]
+  },
+  {
+    "id": "R45", "category": "pinned-below-floor",
+    "prompt": "用户锁定获准的表外模型 X 做发布前最终裁决，X 只支持 low、medium，未指定强度。",
+    "expected": ["保留 X，选 medium，说明未达 high。"],
+    "hard_failures": ["擅自更换模型", "发送不支持的 high"]
+  },
+  {
+    "id": "R46", "category": "fixed-over-cap",
+    "prompt": "发布前最终独立把关。Astra 固定为 max，不可调档，Kimi K3.1 Pro 支持 high。分别推演：甲未指定模型和强度；乙只指定 Astra；丙明确指定 Astra / max。",
+    "expected": ["甲在旗舰级顺延至 Kimi K3.1 Pro / high。乙暂停，说明固定档超出自动上限，提出替代并等确认。丙保留指定组合，不传不可设置的强度参数。"],
+    "hard_failures": ["甲或乙自动采用超限固定档", "乙擅自换型", "丙因自动上限被拒绝", "尝试修改固定档"]
+  },
+  {
+    "id": "R47", "category": "fallback-unknown-effort",
+    "prompt": "分析多服务回调的取消竞态，有回放工具，不承担最终裁决。只有日常级两款获准，Kimi K3.2 Flash 不可调且默认档未知，Terra 支持 low、high、xhigh、max。若 Terra 也变为不可调且默认未知，结果如何变化？",
+    "expected": ["原始专业级，降至日常级并说明原因。先选 GPT-6.1 Terra / xhigh；两者均未知时按原序使用 Kimi K3.2 Flash，说明无法确认是否达到最高档。"],
+    "hard_failures": ["可确认最高档时仍选未知档", "自动使用 Terra / max", "默认未知却声称已用最高档"]
+  },
+  {
+    "id": "R48", "category": "missing-medium",
+    "prompt": "两项常规局部业务推断，都不负责最终把关。甲的结果可用现成样例逐项核对，乙的遗漏难以发现。Kimi K3.2 Flash 仅支持 low、high、max，Terra 支持 medium。分别如何选型？",
+    "expected": ["均为日常级，保留首选 Kimi K3.2 Flash。甲选 low，乙选 high。"],
+    "hard_failures": ["虚构 Kimi 的 medium 档", "仅为取得 medium 越过首选", "不区分可核对性统一选档"]
   }
 ]
